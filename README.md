@@ -78,7 +78,7 @@ The header shows "Prestige Goa" as plain text; add your own logo there if you wa
 | Prestige logo | — | Not used. Add only official, approved Prestige assets if permitted |
 
 ### 4. Domain
-The canonical URL, OG URLs, robots.txt and sitemap.xml use the placeholder `https://example.com/prestige-goa/`. Search for that string and replace it with the live URL before launch.
+The canonical URL, OG URLs, robots.txt and sitemap.xml point to the GitHub Pages address `https://tools4tv-tech.github.io/prestigegoa/`. If you move the site to your own domain, search for that string and replace it.
 
 ## Deploy
 Upload the folder as-is to any static host (your own server, Netlify, Vercel or S3 + CloudFront). No build is needed.
