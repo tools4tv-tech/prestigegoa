@@ -26,9 +26,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap">
 
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/photos/aerial-coast-768w.webp 768w, assets/images/photos/aerial-coast-1400w.webp 1400w" imagesizes="(min-width: 900px) 58vw, 100vw">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/images/photos/aerial-coast-768w.webp 768w, assets/images/photos/aerial-coast-1400w.webp 1400w" imagesizes="(min-width: 1400px) 1400px, 100vw">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -38,9 +38,7 @@
 
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
-      <a href="#top" class="brand">Prestige Goa</a>
-      <!-- Developer identity slot: add the APPROVED Prestige Group logo file here only with
-           written permission. Do not recreate or redraw the Prestige logo. -->
+      <a href="#top" class="brand"><img class="brand-logo" src="assets/images/prestige-group-logo.png" alt="Prestige Group" width="48" height="59"><span>Prestige Goa</span></a>
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
         <ul>
           <li><a href="#overview">Overview</a></li>
@@ -60,49 +58,64 @@
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1 class="hero-title" id="heroTitle">Prestige Goa</h1>
-          <p class="hero-sub">Villa plots, villas and apartments by Prestige Group in Sancoale, South Goa, close to Dabolim Airport.</p>
-          <ul class="hero-prices">
-            <li><span>Apartments (3 BHK)</span> <strong>from ₹3.3 Cr*</strong></li>
-            <li><span>Villa plots</span> <strong>from ₹3.5 Cr*</strong></li>
-            <li><span>Independent villas</span> <strong>from ₹11 Cr*</strong></li>
-          </ul>
-          <div class="hero-ctas">
-            <button class="btn btn--primary" type="button" data-enquire data-title="Request price &amp; availability" data-interest="General Enquiry" data-source="hero">Get price list</button>
-            <a class="btn btn--whatsapp" href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp us</a>
-          </div>
-          <p class="fine">* Indicative starting prices, subject to confirmation by the developer.</p>
-        </div>
+      <div class="hero-frame">
         <figure class="hero-photo">
           <picture>
-            <source type="image/webp" srcset="assets/images/photos/aerial-coast-768w.webp 768w, assets/images/photos/aerial-coast-1400w.webp 1400w" sizes="(min-width: 900px) 58vw, 100vw">
-            <img src="assets/images/photos/aerial-coast-1400w.jpg" srcset="assets/images/photos/aerial-coast-768w.jpg 768w, assets/images/photos/aerial-coast-1400w.jpg 1400w" sizes="(min-width: 900px) 58vw, 100vw" alt="Aerial view of white villas with terracotta roofs and private pools on a green cliff-top above the Arabian Sea" width="1400" height="800" fetchpriority="high">
+            <source type="image/webp" srcset="assets/images/photos/aerial-coast-768w.webp 768w, assets/images/photos/aerial-coast-1400w.webp 1400w" sizes="(min-width: 1400px) 1400px, 100vw">
+            <img src="assets/images/photos/aerial-coast-1400w.jpg" srcset="assets/images/photos/aerial-coast-768w.jpg 768w, assets/images/photos/aerial-coast-1400w.jpg 1400w" sizes="(min-width: 1400px) 1400px, 100vw" alt="Aerial view of white villas with terracotta roofs and private pools on a green cliff-top above the Arabian Sea" width="1400" height="800" fetchpriority="high">
           </picture>
-          
         </figure>
+        <div class="hero-panel">
+          <div class="hero-intro">
+            <h1 class="hero-title" id="heroTitle">Sea-facing plots and homes in South Goa</h1>
+            <p class="hero-sub">Prestige Goa, a Prestige Group project on a cliff-top in Sancoale, close to Dabolim Airport.</p>
+            <ul class="hero-points">
+              <li>100+ acre planned development</li>
+              <li>Spanish-style villas with sea views</li>
+              <li>Resort and retail within the project</li>
+            </ul>
+          </div>
+          <div class="hero-offer">
+            <p class="hero-offer-title">Starting prices</p>
+            <ul class="hero-prices">
+              <li><span>Apartments (3 BHK)</span> <strong>from ₹3.3 Cr*</strong></li>
+              <li><span>Villa plots</span> <strong>from ₹3.5 Cr*</strong></li>
+              <li><span>Independent villas</span> <strong>from ₹11 Cr*</strong></li>
+            </ul>
+            <div class="hero-ctas">
+              <button class="btn btn--primary" type="button" data-enquire data-title="Request price &amp; availability" data-interest="General Enquiry" data-source="hero">Get price list</button>
+              <a class="btn btn--whatsapp" href="#" data-whatsapp target="_blank" rel="noopener">WhatsApp us</a>
+            </div>
+            <p class="hero-call">Or call <a href="tel:+918010100200" data-phone-link>+91 8010 100 200</a></p>
+            <p class="fine">* Indicative starting prices, subject to confirmation by the developer.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="overview" aria-labelledby="introTitle">
       <div class="container overview-grid">
-        <div>
+        <div class="overview-text">
           <h2 id="introTitle">About the project</h2>
           <p>Prestige Goa is a planned development on a cliff-top in South Goa, facing the Arabian Sea. Along with homes, the master plan includes a resort, a retail centre and landscaped gardens. The buildings follow a Spanish style, with arches, courtyards and white walls.</p>
           <p>You can buy a plot and build your own villa, buy a ready-designed villa, or buy a 3 BHK apartment. Inventory is released in phases, so ask us what is open right now.</p>
+          <div class="overview-actions">
+            <button class="btn btn--primary" type="button" data-enquire data-title="Check current availability" data-interest="General Enquiry" data-source="overview">Check availability</button>
+            <button class="btn btn--outline" type="button" data-enquire data-title="Book a site visit" data-interest="General Enquiry" data-source="overview-visit">Book a site visit</button>
+          </div>
         </div>
-        <dl class="facts">
-          <div><dt>Developer</dt><dd>Prestige Group</dd></div>
-          <div><dt>Location</dt><dd>Sancoale, South Goa</dd></div>
-          <div><dt>Planned area</dt><dd>100+ acres</dd></div>
-          <div><dt>Property types</dt><dd>Villa plots, villas, apartments</dd></div>
-          <div><dt>Style</dt><dd>Spanish-inspired</dd></div>
-          <div><dt>RERA</dt><dd>Pending verification</dd></div>
-        </dl>
-      </div>
-      <div class="container">
-        <p class="fine">Area and components refer to the planned master development and are subject to approvals.</p>
+        <aside class="facts-card" aria-labelledby="factsTitle">
+          <h3 id="factsTitle">Project at a glance</h3>
+          <dl class="facts">
+            <div><dt>Developer</dt><dd>Prestige Group</dd></div>
+            <div><dt>Location</dt><dd>Sancoale, South Goa</dd></div>
+            <div><dt>Planned area</dt><dd>100+ acres</dd></div>
+            <div><dt>Style</dt><dd>Spanish-inspired</dd></div>
+            <div class="facts-wide"><dt>Property types</dt><dd>Villa plots, villas and 3 BHK apartments</dd></div>
+            <div class="facts-wide"><dt>RERA</dt><dd>Pending verification</dd></div>
+          </dl>
+          <p class="fine">Area and components refer to the planned master development and are subject to approvals.</p>
+        </aside>
       </div>
     </section>
 
@@ -123,45 +136,50 @@
 
     <section class="section" id="residences" aria-labelledby="resTitle">
       <div class="container">
-        <h2 id="resTitle">Prices and sizes</h2>
-        <p class="intro-text">Starting prices for each property type. Ask for the current price list, since availability changes by phase.</p>
+        <div class="section-head">
+          <div>
+            <h2 id="resTitle">Prices and sizes</h2>
+            <p class="intro-text">Starting prices for each property type. Availability changes by phase, so ask for the current price list.</p>
+          </div>
+          <button class="btn btn--primary" type="button" data-enquire data-title="Request price &amp; availability" data-interest="General Enquiry" data-source="residences-head">Get full price list</button>
+        </div>
 
         <div class="units">
           <article class="unit">
-            <div class="unit-body">
-              <h3>Villa plots</h3>
-              <p class="price">From ₹3.5 Cr*</p>
-              <p class="unit-size">Plot size 3,000 to 6,000 sq. ft.</p>
-              <p>Buy a plot and build a home to your own plan.</p>
-              <button class="btn btn--outline" type="button" data-enquire data-title="Enquire about villa plots" data-interest="Villa Plots" data-source="residences-villa-plots">Enquire about plots</button>
-            </div>
+            <h3>Villa plots</h3>
+            <p class="price"><span>Starting from</span>₹3.5 Cr*</p>
+            <dl class="unit-specs">
+              <div><dt>Plot size</dt><dd>3,000 to 6,000 sq. ft.</dd></div>
+              <div><dt>Design</dt><dd>Build to your own plan</dd></div>
+            </dl>
+            <p class="unit-desc">A sea-side plot where you design and build your own home.</p>
+            <button class="btn btn--outline" type="button" data-enquire data-title="Enquire about villa plots" data-interest="Villa Plots" data-source="residences-villa-plots">Enquire about plots</button>
+          </article>
+
+          <article class="unit unit--featured">
+            <h3>Independent villas</h3>
+            <p class="price"><span>Starting from</span>₹11 Cr*</p>
+            <table class="villa-table">
+              <caption class="visually-hidden">Villa types, approximate areas</caption>
+              <thead><tr><th scope="col">Type</th><th scope="col">BHK</th><th scope="col">Villa (sq. ft.)</th><th scope="col">Plot (sq. ft.)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>4</td><td>~4,500</td><td>~5,000</td></tr>
+                <tr><th scope="row">B</th><td>4</td><td>~5,000</td><td>~5,500</td></tr>
+                <tr><th scope="row">C</th><td>5</td><td>~6,200</td><td>7,000 to 10,000</td></tr>
+              </tbody>
+            </table>
+            <button class="btn btn--light" type="button" data-enquire data-title="Enquire about villas" data-interest="Luxury Villas" data-source="residences-villas">Enquire about villas</button>
           </article>
 
           <article class="unit">
-            <div class="unit-body">
-              <h3>Independent villas</h3>
-              <p class="price">From ₹11 Cr*</p>
-              <table class="villa-table">
-                <caption class="visually-hidden">Villa types, approximate areas</caption>
-                <thead><tr><th scope="col">Type</th><th scope="col">BHK</th><th scope="col">Villa</th><th scope="col">Plot</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">A</th><td>4</td><td>~4,500 sq. ft.</td><td>~5,000 sq. ft.</td></tr>
-                  <tr><th scope="row">B</th><td>4</td><td>~5,000 sq. ft.</td><td>~5,500 sq. ft.</td></tr>
-                  <tr><th scope="row">C</th><td>5</td><td>~6,200 sq. ft.</td><td>7,000 to 10,000 sq. ft.</td></tr>
-                </tbody>
-              </table>
-              <button class="btn btn--outline" type="button" data-enquire data-title="Enquire about villas" data-interest="Luxury Villas" data-source="residences-villas">Enquire about villas</button>
-            </div>
-          </article>
-
-          <article class="unit">
-            <div class="unit-body">
-              <h3>Apartments</h3>
-              <p class="price">From ₹3.3 Cr*</p>
-              <p class="unit-size">3 BHK, about 2,200 sq. ft.</p>
-              <p>Apartments within the same development, sharing its gardens and amenities.</p>
-              <button class="btn btn--outline" type="button" data-enquire data-title="Enquire about apartments" data-interest="Premium Apartments" data-source="residences-apartments">Enquire about apartments</button>
-            </div>
+            <h3>Apartments</h3>
+            <p class="price"><span>Starting from</span>₹3.3 Cr*</p>
+            <dl class="unit-specs">
+              <div><dt>Configuration</dt><dd>3 BHK</dd></div>
+              <div><dt>Size</dt><dd>About 2,200 sq. ft.</dd></div>
+            </dl>
+            <p class="unit-desc">Apartments within the same development, sharing its gardens and amenities.</p>
+            <button class="btn btn--outline" type="button" data-enquire data-title="Enquire about apartments" data-interest="Premium Apartments" data-source="residences-apartments">Enquire about apartments</button>
           </article>
         </div>
 
@@ -262,6 +280,7 @@
     <section class="section" id="developer" aria-labelledby="devTitle">
       <div class="container dev-grid">
         <div>
+          <img class="dev-logo" src="assets/images/prestige-group-logo.png" alt="Prestige Group" width="48" height="59">
           <h2 id="devTitle">About Prestige Group</h2>
           <p>Prestige Group was founded in 1986 and is based in Bengaluru. It builds homes, offices, malls, hotels and townships across India.</p>
           <p>Prestige Group is the developer of this project. This page is run by an authorised channel partner, which is not the developer.</p>
