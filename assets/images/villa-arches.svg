@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <title>Illustration: whitewashed villa facade with arched openings</title>
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d3bd"/><stop offset="1" stop-color="#f7ecdf"/></linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf5ec"/><stop offset="1" stop-color="#eadbc8"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3a36"/><stop offset="1" stop-color="#1f1d1b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#s)"/>
+  <rect x="80" y="210" width="1040" height="520" fill="url(#w)"/>
+  <path d="M60 214 H1140 L1100 170 H100 Z" fill="#8a7560"/>
+  <g fill="url(#shade)">
+    <path d="M170 730 V470 a90 90 0 0 1 180 0 V730 Z"/>
+    <path d="M410 730 V470 a90 90 0 0 1 180 0 V730 Z"/>
+    <path d="M650 730 V470 a90 90 0 0 1 180 0 V730 Z"/>
+    <path d="M890 730 V470 a90 90 0 0 1 180 0 V730 Z"/>
+  </g>
+  <g fill="#bcae96" opacity=".55">
+    <path d="M190 730 V480 a70 70 0 0 1 60 -68 V730 Z"/>
+    <path d="M430 730 V480 a70 70 0 0 1 60 -68 V730 Z"/>
+    <path d="M670 730 V480 a70 70 0 0 1 60 -68 V730 Z"/>
+    <path d="M910 730 V480 a70 70 0 0 1 60 -68 V730 Z"/>
+  </g>
+  <g fill="#4a4540">
+    <rect x="215" y="260" width="90" height="120" rx="45" ry="45"/>
+    <rect x="455" y="260" width="90" height="120" rx="45"/>
+    <rect x="695" y="260" width="90" height="120" rx="45"/>
+    <rect x="935" y="260" width="90" height="120" rx="45"/>
+  </g>
+  <rect x="80" y="400" width="1040" height="8" fill="#d9c3a8"/>
+  <rect y="730" width="1200" height="70" fill="#cdb79c"/>
+  <g fill="#5f6b45">
+    <ellipse cx="110" cy="735" rx="80" ry="40"/>
+    <ellipse cx="1110" cy="735" rx="90" ry="44"/>
+    <ellipse cx="600" cy="752" rx="60" ry="20" opacity=".7"/>
+  </g>
+  <g fill="#B4A17C"><circle cx="130" cy="705" r="8"/><circle cx="1090" cy="700" r="9"/><circle cx="1130" cy="716" r="7"/></g>
+</svg>

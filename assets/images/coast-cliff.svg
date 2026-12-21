@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <title>Illustration: cliff edge above the Arabian Sea</title>
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead8c3"/><stop offset="1" stop-color="#f6e7d2"/></linearGradient>
+    <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a92"/><stop offset="1" stop-color="#4d4a5a"/></linearGradient>
+    <linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a3c"/><stop offset="1" stop-color="#4a2026"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sk)"/>
+  <circle cx="900" cy="260" r="70" fill="#f9efe0"/>
+  <rect y="380" width="1200" height="420" fill="url(#se)"/>
+  <g stroke="#e9dccb" opacity=".5" stroke-linecap="round">
+    <line x1="700" y1="410" x2="1000" y2="410" stroke-width="2"/>
+    <line x1="760" y1="440" x2="980" y2="440" stroke-width="2"/>
+    <line x1="640" y1="500" x2="1100" y2="500" stroke-width="1.5"/>
+    <line x1="560" y1="580" x2="900" y2="580" stroke-width="1.5"/>
+  </g>
+  <path d="M0 330 C 160 320 300 340 400 380 C 470 410 520 500 560 800 L0 800 Z" fill="url(#cl)"/>
+  <path d="M0 330 C 160 320 300 340 400 380 L 380 396 C 280 362 150 350 0 356 Z" fill="#6b7550"/>
+  <path d="M470 800 C 500 650 540 560 600 520 C 640 560 660 680 680 800 Z" fill="#1f1d1b" opacity=".75"/>
+  <g fill="#f6eadb">
+    <rect x="120" y="270" width="120" height="66"/>
+    <path d="M112 272 L180 244 L248 272 Z" fill="#8a7560"/>
+    <path d="M150 336 v-28 a14 14 0 0 1 28 0 v28 Z" fill="#4a4540"/>
+  </g>
+</svg>

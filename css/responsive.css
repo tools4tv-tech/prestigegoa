@@ -1,0 +1,63 @@
+/* Breakpoints: 960 (nav collapses, tablet), 640 (phone) */
+
+@media (max-width: 960px) {
+  .nav-toggle {
+    display: grid; align-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 0 10px; background: transparent; border: 0; cursor: pointer;
+  }
+  .nav-toggle span { display: block; height: 2px; background: var(--ink); }
+  .primary-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 1rem;
+    padding: .5rem var(--gutter) 1.25rem; background: var(--white); border-bottom: 1px solid var(--line);
+  }
+  .nav-open .primary-nav { display: flex; }
+  .primary-nav ul { flex-direction: column; gap: 0; }
+  .primary-nav li + li { border-top: 1px solid var(--line); }
+  .primary-nav a { display: block; padding: .7rem 0; }
+
+  .hero-grid, .overview-grid, .hl-grid, .loc-grid, .dev-grid { grid-template-columns: 1fr; }
+  .hero-photo { order: -1; }
+  .units { grid-template-columns: 1fr 1fr; }
+  .cols-3 { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+  .modal-dialog { grid-template-columns: 1fr; }
+  .modal-aside { display: none; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .units, .cols-2, .cols-3 { grid-template-columns: 1fr; }
+  .hero-ctas .btn, .contact-actions .btn { flex: 1 1 100%; }
+  #gallery .gallery-filters { justify-content: flex-start; }
+  .gallery-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .gallery-filters::-webkit-scrollbar { display: none; }
+  .gallery-filters button { flex-shrink: 0; }
+  .slide-btn { width: 38px; height: 38px; }
+  .slide-prev { left: 8px; }
+  .slide-next { right: 8px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .site-footer { padding-bottom: 64px; }
+
+  .field-row { grid-template-columns: 1fr; }
+  .modal { padding: 0; place-items: end center; }
+  .modal-dialog { max-height: 94svh; width: 100%; border-radius: 8px 8px 0 0; }
+
+  .lightbox { padding: 3.5rem .5rem 4.5rem; }
+  .lb-prev, .lb-next { top: auto; bottom: .75rem; transform: none; }
+  .lb-prev { left: calc(50% - 56px); }
+  .lb-next { right: calc(50% - 56px); }
+
+  /* Floating WhatsApp becomes a bottom bar on phones */
+  .float-wa { display: none; }
+  .mobile-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    display: grid; grid-template-columns: 1fr 1.6fr 1fr; align-items: stretch;
+    height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--white); border-top: 1px solid var(--line);
+  }
+  .mobile-bar .mb-main { min-height: 0; height: 100%; border-radius: 0; }
+  .mb-link { display: grid; place-items: center; text-decoration: none; font-weight: 600; color: var(--sea); }
+  .mb-link[data-whatsapp] { color: var(--wa); }
+}

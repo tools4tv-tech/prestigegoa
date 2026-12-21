@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <title>Illustration: Mediterranean courtyard with arcade and fountain</title>
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5c4a8"/><stop offset="1" stop-color="#f6e8d6"/></linearGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8bf9e"/><stop offset="1" stop-color="#b9946d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sk)"/>
+  <rect y="180" width="1600" height="460" fill="#f7efe3"/>
+  <path d="M0 184 H1600 V150 H0 Z" fill="#8a7560"/>
+  <g fill="#3a3632">
+    <path d="M60 640 V420 a90 90 0 0 1 180 0 V640 Z"/><path d="M300 640 V420 a90 90 0 0 1 180 0 V640 Z"/>
+    <path d="M540 640 V420 a90 90 0 0 1 180 0 V640 Z"/><path d="M880 640 V420 a90 90 0 0 1 180 0 V640 Z"/>
+    <path d="M1120 640 V420 a90 90 0 0 1 180 0 V640 Z"/><path d="M1360 640 V420 a90 90 0 0 1 180 0 V640 Z"/>
+  </g>
+  <g fill="#4a4540"><rect x="120" y="230" width="60" height="90" rx="30"/><rect x="600" y="230" width="60" height="90" rx="30"/><rect x="940" y="230" width="60" height="90" rx="30"/><rect x="1420" y="230" width="60" height="90" rx="30"/></g>
+  <rect y="640" width="1600" height="260" fill="url(#fl)"/>
+  <g stroke="#f2e3cd" stroke-width="2" opacity=".5"><line x1="0" y1="700" x2="1600" y2="700"/><line x1="0" y1="780" x2="1600" y2="780"/><line x1="0" y1="860" x2="1600" y2="860"/></g>
+  <ellipse cx="800" cy="760" rx="220" ry="54" fill="#e9dcc7"/>
+  <ellipse cx="800" cy="752" rx="190" ry="40" fill="#7da0a6"/>
+  <rect x="784" y="640" width="32" height="112" fill="#e9dcc7"/>
+  <ellipse cx="800" cy="640" rx="70" ry="16" fill="#e9dcc7"/>
+  <path d="M800 560 c-30 30 -50 60 -60 80 M800 560 c30 30 50 60 60 80" stroke="#cfe2e2" stroke-width="4" fill="none"/>
+  <g fill="#5f6b45"><ellipse cx="420" cy="690" rx="70" ry="44"/><ellipse cx="1180" cy="690" rx="70" ry="44"/></g>
+  <g fill="#B4A17C"><circle cx="400" cy="670" r="8"/><circle cx="1200" cy="672" r="8"/></g>
+</svg>

@@ -1,0 +1,17 @@
+/* Only motion that answers a visitor's action: the button spinner,
+   opening the enquiry form and the image viewer. Nothing animates on scroll. */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.modal .modal-backdrop, .modal .modal-dialog { opacity: 0; transition: opacity .2s ease; }
+.modal.is-open .modal-backdrop, .modal.is-open .modal-dialog { opacity: 1; }
+
+.lightbox { opacity: 0; transition: opacity .2s ease; }
+.lightbox.is-open { opacity: 1; }
+.lb-figure img.is-swapping { opacity: 0; }
+.gallery-grid li.is-fading { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice">
+  <title>Illustration: resort pool framed by an arched colonnade</title>
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a58a"/><stop offset="1" stop-color="#f2d6bb"/></linearGradient>
+    <linearGradient id="po" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0b4"/><stop offset="1" stop-color="#5e8288"/></linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#sk)"/>
+  <rect y="560" width="900" height="540" fill="#ead9c2"/>
+  <path d="M120 1100 L330 640 H570 L780 1100 Z" fill="url(#po)"/>
+  <g stroke="#e8f2f0" stroke-width="3" opacity=".6" stroke-linecap="round">
+    <line x1="380" y1="700" x2="520" y2="700"/><line x1="340" y1="800" x2="560" y2="800"/><line x1="280" y1="930" x2="620" y2="930"/>
+  </g>
+  <rect width="900" height="120" fill="#f6ecde"/>
+  <g fill="#f6ecde">
+    <rect x="0" y="0" width="70" height="1100"/><rect x="830" y="0" width="70" height="1100"/>
+  </g>
+  <path d="M70 120 H830 V560 H730 V380 a280 280 0 0 0 -560 0 V560 H70 Z" fill="#f6ecde"/>
+  <path d="M70 560 H170 V380 a280 280 0 0 1 560 0 V560 H830" fill="none" stroke="#B4A17C" stroke-width="4"/>
+  <g fill="#3e4a2e">
+    <path d="M620 600 c-6 -80 6 -150 20 -190 c14 40 26 110 20 190 Z"/>
+    <path d="M250 610 c-6 -70 6 -130 18 -160 c12 30 22 100 18 160 Z"/>
+  </g>
+  <g fill="#333333"><rect x="160" y="700" width="90" height="16"/><rect x="650" y="700" width="90" height="16"/></g>
+</svg>

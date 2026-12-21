@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" preserveAspectRatio="xMidYMid slice">
+  <title>Illustration: low-rise apartments with arched balconies above gardens</title>
+  <defs>
+    <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7cdb6"/><stop offset="1" stop-color="#f6ebdd"/></linearGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#sk)"/>
+  <rect x="130" y="230" width="640" height="720" fill="#f8f0e4"/>
+  <path d="M110 234 H790 L760 196 H140 Z" fill="#8a7560"/>
+  <g fill="#3d3a36">
+    <path d="M180 380 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M320 380 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M500 380 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M640 380 v-70 a40 40 0 0 1 80 0 v70 Z"/>
+    <path d="M180 580 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M320 580 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M500 580 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M640 580 v-70 a40 40 0 0 1 80 0 v70 Z"/>
+    <path d="M180 780 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M320 780 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M500 780 v-70 a40 40 0 0 1 80 0 v70 Z"/><path d="M640 780 v-70 a40 40 0 0 1 80 0 v70 Z"/>
+  </g>
+  <g fill="#d9c3a8"><rect x="150" y="380" width="600" height="14"/><rect x="150" y="580" width="600" height="14"/><rect x="150" y="780" width="600" height="14"/></g>
+  <g stroke="#B4A17C" stroke-width="3"><line x1="160" y1="360" x2="740" y2="360"/><line x1="160" y1="560" x2="740" y2="560"/><line x1="160" y1="760" x2="740" y2="760"/></g>
+  <path d="M0 920 C 200 880 700 880 900 920 V1100 H0 Z" fill="#6b7550"/>
+  <g fill="#4a5436"><ellipse cx="120" cy="930" rx="140" ry="60"/><ellipse cx="800" cy="930" rx="140" ry="60"/></g>
+  <g fill="#B4A17C"><circle cx="90" cy="910" r="9"/><circle cx="160" cy="920" r="8"/><circle cx="780" cy="905" r="9"/></g>
+</svg>
