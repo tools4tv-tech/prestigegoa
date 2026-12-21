@@ -1,0 +1,12 @@
+{
+  "name": "prestigegoa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static landing page for Prestige Goa. No dependencies; the build only copies the site into dist/.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
