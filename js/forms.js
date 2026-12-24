@@ -29,6 +29,7 @@
   var openedAt = 0;
   var submitting = false;
   var currentTitle = '';
+  var currentInterest = 'General Enquiry';
 
   function showView(name) {
     views.forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
@@ -45,7 +46,7 @@
     var source = (trigger && trigger.getAttribute('data-source')) || 'unknown';
     currentTitle = title;
     titleEl.textContent = title;
-    form.elements.property_category.value = interest;
+    currentInterest = interest;
     form.elements.cta_source.value = source;
     clearErrors();
     showView('form');
@@ -106,12 +107,14 @@
     if (input && el && input.setAttribute) { msg ? input.setAttribute('aria-describedby', el.id) : input.removeAttribute('aria-describedby'); }
   }
   function clearErrors() {
-    ['name', 'phone', 'email', 'budget', 'consent'].forEach(function (n) { setError(n, ''); });
+    ['name', 'phone', 'email'].forEach(function (n) { setError(n, ''); });
     statusEl.textContent = '';
   }
 
+  // Digits only, with an optional leading "+"; at most 20 digits.
   form.elements.phone.addEventListener('input', function () {
-    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    var plus = this.value.trim().charAt(0) === '+' ? '+' : '';
+    this.value = plus + this.value.replace(/\D/g, '').slice(0, 20);
   });
 
   function validate() {
@@ -120,10 +123,8 @@
     var phone = form.elements.phone.value.trim();
     var email = form.elements.email.value.trim();
     if (name.length < 2 || !/^[\p{L} .'-]+$/u.test(name)) { setError('name', 'Enter your full name using letters only.'); ok = false; } else setError('name', '');
-    if (!/^[6-9]\d{9}$/.test(phone)) { setError('phone', 'Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.'); ok = false; } else setError('phone', '');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'Enter an email address like name@example.com.'); ok = false; } else setError('email', '');
-    if (!form.elements.budget.value) { setError('budget', 'Choose a budget range, or "Not Decided".'); ok = false; } else setError('budget', '');
-    if (!form.elements.consent.checked) { setError('consent', 'Tick the consent box so our advisor can contact you.'); ok = false; } else setError('consent', '');
+    if (!/^\+?\d{10,20}$/.test(phone)) { setError('phone', 'Please enter a valid phone number.'); ok = false; } else setError('phone', '');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'Enter an email address like name@example.com.'); ok = false; } else setError('email', '');
     if (!ok) {
       var firstBad = form.querySelector('[aria-invalid="true"]');
       if (firstBad) firstBad.focus();
@@ -135,19 +136,15 @@
   function buildPayload() {
     var raw = {
       name: form.elements.name.value.trim(),
-      phone: '+91' + form.elements.phone.value.trim(),
+      phone: form.elements.phone.value.trim(),
       email: form.elements.email.value.trim(),
-      property_category: form.elements.property_category.value,
-      budget: form.elements.budget.value,
-      purpose: (form.querySelector('input[name="purpose"]:checked') || {}).value || '',
-      preferred_time: form.elements.preferred_time.value,
+      property_category: currentInterest,
       cta_source: form.elements.cta_source.value,
       cta_title: currentTitle,
       campaign: lead.campaign || '',
       project: (cfg.project && cfg.project.name) || '',
       page_url: window.location.href,
       referrer: document.referrer || '',
-      consent: true,
       submitted_at: new Date().toISOString()
     };
     UTM_KEYS.forEach(function (k) { raw[k] = utm[k]; });
@@ -160,12 +157,10 @@
   }
 
   function whatsappFromLead(raw) {
-    var msg = 'Hello,\n\nI am interested in Prestige Goa by Prestige Group (' + currentTitle + ').\n\n' +
-      'My preferred property: ' + raw.property_category + '\n' +
-      'My budget: ' + raw.budget + '\n' +
-      'Purpose: ' + raw.purpose + '\n' +
+    var msg = 'Hello,\n\nI am interested in Prestige Seascapes, Goa by Prestige Group (' + currentTitle + ').\n\n' +
       'My name: ' + raw.name + '\n' +
-      'Best time to call: ' + raw.preferred_time;
+      'My number: ' + raw.phone +
+      (raw.email ? '\nMy email: ' + raw.email : '');
     return TV.whatsappUrl ? TV.whatsappUrl(msg) : '#';
   }
 
@@ -215,7 +210,7 @@
     } catch (err) { /* ignore */ }
 
     if (!lead.endpoint) {
-      if (window.console) console.warn('[Prestige Goa] SITE_CONFIG.lead.endpoint is empty; enquiry not sent.');
+      if (window.console) console.warn('[Prestige Seascapes] SITE_CONFIG.lead.endpoint is empty; enquiry not sent.');
       showError('Online enquiries are not switched on for this page yet, so your details were not sent. Reach our advisor directly instead:', payload.raw);
       return;
     }
@@ -257,7 +252,7 @@
       }
     }).catch(function (err) {
       clearTimeout(timer);
-      if (window.console) console.error('[Prestige Goa] Lead submission failed:', err);
+      if (window.console) console.error('[Prestige Seascapes] Lead submission failed:', err);
       var timedOut = err && err.name === 'AbortError';
       showError(timedOut
         ? 'The server took too long to respond, so we can\'t confirm your enquiry was received. Reach our advisor directly instead:'

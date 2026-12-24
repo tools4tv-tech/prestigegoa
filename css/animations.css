@@ -1,17 +1,53 @@
-/* Only motion that answers a visitor's action: the button spinner,
-   opening the enquiry form and the image viewer. Nothing animates on scroll. */
+/* Motion, used with restraint.
+   - One orchestrated moment: the hero settles in on load.
+   - Quiet reveals for section text and images as they enter (driven by js/motion.js,
+     which adds .motion-ready to <html>; without JS everything is simply visible).
+   - Feedback motion for the menu, enquiry form, gallery and image viewer.
+   Everything is switched off under prefers-reduced-motion. */
 
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-.modal .modal-backdrop, .modal .modal-dialog { opacity: 0; transition: opacity .2s ease; }
-.modal.is-open .modal-backdrop, .modal.is-open .modal-dialog { opacity: 1; }
+/* Hero */
+.motion-ready .hero-line { animation: riseIn 1.2s var(--ease-out) both; animation-delay: calc(.35s + var(--d, 0) * .14s); }
 
-.lightbox { opacity: 0; transition: opacity .2s ease; }
+/* Scroll reveals */
+.motion-ready .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out); }
+.motion-ready .reveal.is-in { opacity: 1; transform: none; }
+.motion-ready .reveal-img { clip-path: inset(10% 0 0 0); transition: clip-path 1.5s var(--ease-out); }
+.motion-ready .reveal-img img { transform: scale(1.06); transition: transform 1.8s var(--ease-out); }
+.motion-ready .reveal-img.is-in { clip-path: inset(0 0 0 0); }
+.motion-ready .reveal-img.is-in img { transform: scale(1); }
+/* Stagger siblings in grids */
+.motion-ready .components .reveal:nth-child(2), .motion-ready .land-points .reveal:nth-child(2), .motion-ready .resort-items .reveal:nth-child(2) { transition-delay: .1s; }
+.motion-ready .components .reveal:nth-child(3), .motion-ready .land-points .reveal:nth-child(3), .motion-ready .resort-items .reveal:nth-child(3) { transition-delay: .2s; }
+.motion-ready .components .reveal:nth-child(4) { transition-delay: .3s; }
+.motion-ready .components .reveal:nth-child(5) { transition-delay: .4s; }
+
+/* Parallax targets move with transform only (set by js/motion.js) */
+[data-parallax] img { will-change: transform; }
+
+/* Menu links drift in when the overlay opens */
+.menu-links li, .menu-aside { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+body.nav-open .menu-links li, body.nav-open .menu-aside { opacity: 1; transform: none; }
+body.nav-open .menu-links li:nth-child(n) { transition-delay: calc(.08s + var(--i, 0) * .04s); }
+body.nav-open .menu-aside { transition-delay: .3s; }
+
+/* Enquiry modal */
+.modal .modal-backdrop { opacity: 0; transition: opacity .45s var(--ease); }
+.modal .modal-dialog { opacity: 0; transform: translateY(16px); transition: opacity .45s var(--ease), transform .55s var(--ease-out); }
+.modal.is-open .modal-backdrop { opacity: 1; }
+.modal.is-open .modal-dialog { opacity: 1; transform: none; }
+
+/* Image viewer & gallery */
+.lightbox { opacity: 0; transition: opacity .35s var(--ease); }
 .lightbox.is-open { opacity: 1; }
 .lb-figure img.is-swapping { opacity: 0; }
 .gallery-grid li.is-fading { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; animation-delay: 0s !important; transition-delay: 0s !important; }
   html { scroll-behavior: auto; }
+  .motion-ready .reveal, .motion-ready .reveal-img { opacity: 1; transform: none; clip-path: none; }
+  .motion-ready .reveal-img img { transform: none; }
 }

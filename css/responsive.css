@@ -1,80 +1,108 @@
-/* Breakpoints: 960 (nav collapses, tablet), 640 (phone) */
+/* Breakpoints: 1180 (laptop) · 1024 (tablet landscape) · 768 (tablet) · 560 (phone) */
 
-@media (max-width: 960px) {
-  .nav-toggle {
-    display: grid; align-content: center; gap: 5px;
-    width: 44px; height: 44px; padding: 0 10px; background: transparent; border: 0; cursor: pointer;
-  }
-  .nav-toggle span { display: block; height: 2px; background: var(--ink); }
-  .primary-nav {
-    display: none; position: absolute; left: 0; right: 0; top: 100%;
-    flex-direction: column; align-items: stretch; gap: 1rem;
-    padding: .5rem var(--gutter) 1.25rem; background: var(--white); border-bottom: 1px solid var(--line);
-  }
-  .nav-open .primary-nav { display: flex; }
-  .primary-nav ul { flex-direction: column; gap: 0; }
-  .primary-nav li + li { border-top: 1px solid var(--line); }
-  .primary-nav a { display: block; padding: .7rem 0; }
+@media (max-width: 1180px) {
+  .components { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .components li:nth-child(n+4) { grid-column: span 1; }
+  .header-phone { display: none; }
+}
 
-  .overview-grid, .hl-grid, .loc-grid, .dev-grid { grid-template-columns: 1fr; }
-  .hero { padding: 0; }
-  .hero-frame { display: block; min-height: 0; border-radius: 0; }
-  .hero-photo { aspect-ratio: 16 / 10; }
-  .hero-photo::after { background: linear-gradient(180deg, rgba(15, 42, 58, 0) 55%, var(--deep) 100%); }
-  .hero-panel { padding: 1.25rem var(--gutter) 2.25rem; }
-  .units { grid-template-columns: 1fr 1fr; }
-  .unit--featured { grid-column: 1 / -1; order: -1; }
-  .cols-3 { grid-template-columns: 1fr 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-grid > div:first-child { grid-column: 1 / -1; }
-  .modal-dialog { grid-template-columns: 1fr; }
+@media (max-width: 1024px) {
+  /* Hero stacks: framed video first, then the text */
+  .hero { min-height: 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: clamp(2.5rem, 7vw, 3.5rem); }
+  .hero-frame { justify-self: start; max-width: min(760px, (100svh - var(--header-h) - 4rem) * 1.77); outline-offset: 8px; order: -1; } /* fits short landscape screens too */
+  .hero-grid { padding-top: calc(var(--header-h) + 2rem); }
+  :root { --header-h: 72px; }
+  .section-head--split { grid-template-columns: 1fr; gap: var(--s3); }
+  .section-head--split .section-intro { border-left: 0; padding-left: 0; }
+  .intro-grid, .arch-grid, .galleria-grid, .loc-grid, .resort-grid { grid-template-columns: 1fr; }
+  .arch-text { max-width: 40rem; }
+  .resort-grid { gap: var(--s4); }
+  .galleria-media { order: -1; }
+  .menu-inner { grid-template-columns: 1fr; align-items: start; gap: var(--s5); }
+  .menu-media { display: none; }
+  .gallery-grid li { flex-basis: calc((100% - clamp(.75rem, 1.5vw, 1.25rem)) / 2.2); }
+  .slide-prev { left: .5rem; }
+  .slide-next { right: .5rem; }
+  .modal-dialog { grid-template-columns: 1fr; width: min(600px, 100%); }
   .modal-aside { display: none; }
 }
 
-/* Tablet: the hero text sits in two columns below the photo */
-@media (min-width: 641px) and (max-width: 960px) {
-  .hero-photo { aspect-ratio: 16 / 8; }
-  .hero-panel { grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; padding-top: .5rem; }
-  .hero-title { font-size: 2.5rem; }
-  .hero-offer { margin-top: -5rem; } /* card overlaps the photo edge */
+@media (max-width: 768px) {
+  /* Hero on phones: video on top, then a centred text block aligned to it */
+  .hero { min-height: 100svh; } /* the hero is exactly the first screen; the next section starts below the fold */
+  /* Column that fills the screen exactly: the video frame takes whatever height the text leaves,
+     so tall phones get a taller video instead of empty space. Never shorter than 16:9. */
+  .hero-grid { display: flex; flex-direction: column; gap: clamp(1.75rem, 4svh, 2.5rem); padding-top: calc(var(--header-h) + 1.25rem); padding-bottom: calc(clamp(1rem, 2.5vw, 2rem) + 54px + .9rem); min-height: 100svh; } /* bottom room = WhatsApp button */
+  .hero-frame {
+    flex: 1 1 0; width: auto; max-width: none; aspect-ratio: auto; margin-inline: 6px; outline-offset: 6px;
+    min-height: calc((100vw - var(--gutter) * 2 - 12px) * .5625); max-height: 72svh;
+    border-radius: 50% 50% 0 0 / clamp(48px, 14vw, 90px) clamp(48px, 14vw, 90px) 0 0; /* same arch however tall */
+  }
+  .hero-content { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero .eyebrow { margin-bottom: 1.1rem; letter-spacing: .24em; }
+  .hero-title { font-size: clamp(2.35rem, 10.6vw, 3.6rem); line-height: 1; margin-bottom: 1.25rem; }
+  .hero-lede { font-size: clamp(1.15rem, 4.6vw, 1.4rem); max-width: 26ch; margin-bottom: 1.1rem; text-wrap: balance; }
+  .hero-location { font-size: .66rem; letter-spacing: .18em; line-height: 1.9; margin-bottom: 2rem; text-wrap: balance; }
+  .hero-location span { display: block; height: 0; overflow: hidden; } /* "Central Goa" on its own line */
+  .hero-content > .hero-line:last-child { width: 100%; max-width: 420px; }
+  .hero-content .btn { width: 100%; }
+  .components {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+  }
+  .components::-webkit-scrollbar { display: none; }
+  .component { flex: 0 0 72%; scroll-snap-align: start; }
+  .land-points, .resort-items { grid-template-columns: 1fr; gap: var(--s5); }
+  .resort-items figure { aspect-ratio: 4 / 3; }
+  .collection, .collection--flip { grid-template-columns: 1fr; gap: var(--s4); }
+  .collection--flip .collection-media { order: 0; }
+  .collection-media { width: min(100%, 460px); margin-inline: auto; aspect-ratio: 4 / 4.6; }
+  .collection-foot { flex-direction: column; align-items: flex-start; }
+  .stats { grid-template-columns: 1fr; }
+  .stats li + li { border-left: 0; border-top: var(--hair); }
+  .stats li { padding-block: 2rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .menu-links { columns: 1; }
+  .header-enquire { display: none; }
+  .arch-collage { grid-template-columns: repeat(12, 1fr); }
+  .arch-tall { grid-column: 1 / 7; }
+  .arch-wide { grid-column: 7 / 13; aspect-ratio: 3 / 4; }
+  .arch-small { grid-column: 7 / 13; }
+  .landscape-band { height: 62vh; min-height: 360px; }
 }
 
-@media (max-width: 640px) {
-  body { font-size: 1rem; }
-  .units, .cols-2, .cols-3 { grid-template-columns: 1fr; }
-  .unit--featured { order: 0; }
-  .villa-table td { white-space: normal; }
-  .contact-actions .btn { flex: 1 1 100%; }
-  .hero-panel { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero-offer { padding: 1.25rem 1.25rem 1rem; }
-  #gallery .gallery-filters { justify-content: flex-start; }
-  .gallery-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
-  .gallery-filters::-webkit-scrollbar { display: none; }
-  .gallery-filters button { flex-shrink: 0; }
-  .slide-btn { width: 38px; height: 38px; }
-  .slide-prev { left: 8px; }
-  .slide-next { right: 8px; }
+@media (max-width: 560px) {
+  :root { --header-h: 64px; }
+  .brand-logo { width: 28px; }
+  .brand-name { font-size: 1.2rem; letter-spacing: .12em; }
+  .brand-sub { font-size: .52rem; letter-spacing: .24em; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div:nth-child(odd) { padding-right: 0; }
+  .component { flex-basis: 80%; }
+  .gallery-grid li { flex-basis: 84%; }
+  .slide-btn { width: 46px; height: 46px; }
+  .galleria-main { width: 100%; }
+  .galleria-inset { width: 46%; }
+  .villa-table th, .villa-table td { font-size: 1.05rem; padding-right: .35rem; }
+  .villa-table tbody th { font-size: 1.15rem; }
+  .price { flex-direction: column; gap: .3rem; }
+  .collection-body .btn, .final-ctas .btn { width: 100%; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
   .footer-grid { grid-template-columns: 1fr; }
-  .site-footer { padding-bottom: 64px; }
+  .lightbox { padding: 3.5rem 1rem; }
+  .lb-nav { top: auto; bottom: .75rem; transform: none; }
+  .final { padding-inline: 1rem; }
+  .menu-ctas .btn { flex: 1 1 auto; }
+}
 
-  .field-row { grid-template-columns: 1fr; }
-  .modal { padding: 0; place-items: end center; }
-  .modal-dialog { max-height: 94svh; width: 100%; border-radius: 8px 8px 0 0; }
-
-  .lightbox { padding: 3.5rem .5rem 4.5rem; }
-  .lb-prev, .lb-next { top: auto; bottom: .75rem; transform: none; }
-  .lb-prev { left: calc(50% - 56px); }
-  .lb-next { right: calc(50% - 56px); }
-
-  /* Floating WhatsApp becomes a bottom bar on phones */
-  .float-wa { display: none; }
-  .mobile-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-    display: grid; grid-template-columns: 1fr 1.6fr 1fr; align-items: stretch;
-    height: calc(56px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-    background: var(--white); border-top: 1px solid var(--line);
-  }
-  .mobile-bar .mb-main { min-height: 0; height: 100%; border-radius: 0; }
-  .mb-link { display: grid; place-items: center; text-decoration: none; font-weight: 600; color: var(--sea); }
-  .mb-link[data-whatsapp] { color: var(--wa); }
+/* Short phones (iPhone SE class): tighter hero rhythm so it still fits one screen */
+@media (max-width: 768px) and (max-height: 700px) {
+  .hero-grid { gap: 1.4rem; padding-top: calc(var(--header-h) + 1rem); }
+  .hero .eyebrow { margin-bottom: .7rem; }
+  .hero-title { font-size: clamp(2.2rem, 9.6vw, 3rem); margin-bottom: .9rem; }
+  .hero-lede { margin-bottom: .7rem; }
+  .hero-location { margin-bottom: 1.3rem; line-height: 1.75; }
+  .hero-content .btn { min-height: 48px; }
 }
