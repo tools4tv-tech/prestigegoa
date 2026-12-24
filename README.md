@@ -56,13 +56,12 @@ No existing CRM or email integration was found in the supplied files, so the for
 - `lead.format` is `"json"` or `"form"` (URL-encoded).
 - If the endpoint is on another domain, it must allow CORS from this page's domain.
 
-Payload sent (before `fieldMap`): `name, phone (+91…), email, property_category, budget, purpose, preferred_time, cta_source, cta_title, campaign, project, page_url, referrer, consent, submitted_at, utm_source, utm_medium, utm_campaign, utm_content, utm_term`.
+Payload sent (before `fieldMap`): `name, phone, email (always empty; the short form has no email field, kept so the receiver's schema doesn't change), property_category, cta_source, cta_title, campaign, project, page_url, referrer, submitted_at, utm_source, utm_medium, utm_campaign, utm_content, utm_term`, plus any `lead.extraFields`. Every form on the page posts to this one endpoint; `cta_title` and `cta_source` say which button it came from.
 
 The browser only counts a submission as successful when the server returns HTTP 2xx and does not reply with `{"success": false}` or `{"status": "error"}`.
 
 What the browser already does:
-- Required-field and format validation (10-digit Indian mobile, email)
-- Consent checkbox
+- Required-field and format validation (name, 10–20 digit mobile)
 - A honeypot field and a 2.5-second minimum fill time
 - Blocks double-clicks, and skips resending the same phone + category within 2 minutes
 
@@ -105,6 +104,7 @@ Upload the folder as-is to any static host (your own server, Netlify, Vercel or 
 On a successful lead, `dataLayer.push({ event: 'lead_submit', cta_source, property_category })` fires. Wire it to GA4 or Meta through Google Tag Manager.
 
 ## Every CTA opens one modal
+There is a single short enquiry form (name and mobile number, no image). Every CTA opens it; only the title changes.
 Add `data-enquire data-title="…" data-interest="Villa Plots|Luxury Villas|Premium Apartments|General Enquiry" data-source="…"` to any button.
 
 ## Branding

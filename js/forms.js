@@ -97,6 +97,9 @@
   });
 
   /* ---------- Validation ---------- */
+  // Optional fields may be absent from the form markup
+  function fieldValue(name) { var el = form.elements[name]; return el && el.value ? el.value.trim() : ''; }
+
   function setError(name, msg) {
     var el = document.getElementById('e-' + name);
     var input = form.elements[name];
@@ -121,7 +124,7 @@
     var ok = true;
     var name = form.elements.name.value.trim();
     var phone = form.elements.phone.value.trim();
-    var email = form.elements.email.value.trim();
+    var email = fieldValue('email');
     if (name.length < 2 || !/^[\p{L} .'-]+$/u.test(name)) { setError('name', 'Enter your full name using letters only.'); ok = false; } else setError('name', '');
     if (!/^\+?\d{10,20}$/.test(phone)) { setError('phone', 'Please enter a valid phone number.'); ok = false; } else setError('phone', '');
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'Enter an email address like name@example.com.'); ok = false; } else setError('email', '');
@@ -137,7 +140,7 @@
     var raw = {
       name: form.elements.name.value.trim(),
       phone: form.elements.phone.value.trim(),
-      email: form.elements.email.value.trim(),
+      email: fieldValue('email'), // field removed from the short form; sent empty so the receiver's schema is unchanged
       property_category: currentInterest,
       cta_source: form.elements.cta_source.value,
       cta_title: currentTitle,

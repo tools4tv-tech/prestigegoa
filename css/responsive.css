@@ -24,8 +24,6 @@
   .gallery-grid li { flex-basis: calc((100% - clamp(.75rem, 1.5vw, 1.25rem)) / 2.2); }
   .slide-prev { left: .5rem; }
   .slide-next { right: .5rem; }
-  .modal-dialog { grid-template-columns: 1fr; width: min(600px, 100%); }
-  .modal-aside { display: none; }
 }
 
 @media (max-width: 768px) {
@@ -89,7 +87,6 @@
   .villa-table tbody th { font-size: 1.15rem; }
   .price { flex-direction: column; gap: .3rem; }
   .collection-body .btn, .final-ctas .btn { width: 100%; }
-  .field-row { grid-template-columns: 1fr; gap: 0; }
   .footer-grid { grid-template-columns: 1fr; }
   .lightbox { padding: 3.5rem 1rem; }
   .lb-nav { top: auto; bottom: .75rem; transform: none; }

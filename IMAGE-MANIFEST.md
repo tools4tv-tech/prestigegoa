@@ -32,7 +32,7 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | `architecture/moorish-courtyard-arches-fountain` | 800w, 1024w | Gallery |  |
 | `architecture/stone-arch-reflecting-pool` | 800w, 1200w | Menu overlay |  |
 | `architecture/stone-manor-pine-courtyard` | 800w, 980w | Gallery |  |
-| `architecture/stone-villa-arched-loggia` | 800w, 896w | Gallery, Enquiry modal |  |
+| `architecture/stone-villa-arched-loggia` | 800w, 896w | Gallery |  |
 | `galleria/arcaded-high-street-palms` | 800w, 1024w | Integrated development |  |
 | `galleria/white-arcade-promenade-palms` | 800w, 1080w | Galleria |  |
 | `goa-location/goa-coastline-beach-aerial` | 800w, 1600w | Integrated development |  |

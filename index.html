@@ -693,15 +693,13 @@
   <div class="modal" id="enquiryModal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
-      <figure class="modal-aside arch" aria-hidden="true"><img src="assets/images/architecture/stone-villa-arched-loggia-896w.webp" srcset="assets/images/architecture/stone-villa-arched-loggia-800w.webp 800w, assets/images/architecture/stone-villa-arched-loggia-896w.webp 896w" sizes="(min-width: 860px) 320px, 0px" alt="" width="896" height="1344" decoding="async" loading="lazy"></figure>
       <button type="button" class="modal-close" data-close aria-label="Close enquiry form">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
       </button>
       <div class="modal-main">
         <div class="modal-view" data-view="form">
-          <p class="eyebrow">Prestige Seascapes</p>
           <h2 class="modal-title" id="modalTitle">Request price &amp; availability</h2>
-          <p class="modal-intro">Prestige Seascapes by Prestige Group. Share a few details and we'll call you back.</p>
+          <p class="modal-intro">Share your name and number. Our team will call you back.</p>
           <form id="enquiryForm" novalidate>
             <input type="hidden" name="cta_source" value="">
             <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
@@ -710,24 +708,17 @@
               <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
               <p class="field-error" id="e-name"></p>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-phone">Mobile number</label>
-                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="21">
-                <p class="field-error" id="e-phone"></p>
-              </div>
-              <div class="field">
-                <label for="f-email">Email address (optional)</label>
-                <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120">
-                <p class="field-error" id="e-email"></p>
-              </div>
+            <div class="field">
+              <label for="f-phone">Mobile number</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="21">
+              <p class="field-error" id="e-phone"></p>
             </div>
             <button type="submit" class="btn btn--solid btn--block" id="submitBtn">
               <span class="btn-label">Send enquiry</span>
               <span class="spinner" aria-hidden="true"></span>
             </button>
             <p class="form-status" id="formStatus" role="alert"></p>
-            <p class="form-legal">By sending this form you agree to be contacted about Prestige Seascapes. Read our <a href="privacy-policy.html">privacy policy</a>.</p>
+            <p class="form-legal">By sending, you agree to be contacted about Prestige Seascapes. <a href="privacy-policy.html">Privacy policy</a></p>
           </form>
         </div>
 
