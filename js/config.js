@@ -35,19 +35,15 @@ window.SITE_CONFIG = {
      Never put API keys or secrets here: this file is public.
      --------------------------------------------------------------------- */
   lead: {
-    endpoint: "",            // e.g. "https://example.com/api/lead" — empty = online form disabled
-    method: "POST",
-    format: "json",          // "json" or "form" (application/x-www-form-urlencoded)
-    timeoutMs: 15000,
-    campaign: "prestige-goa-landing",
-    // Rename outgoing keys to match what the existing backend expects,
-    // e.g. { name: "full_name", phone: "mobile" }. Keys not listed are sent as-is.
-    fieldMap: {},
-    // Static values the backend may need (e.g. a Sell.Do project id). Non-secret only.
-    extraFields: {},
-    // When true and the endpoint is empty or fails, offer to send the details on WhatsApp.
-    fallbackToWhatsApp: true
-  },
+  endpoint: "https://taba5fz0i6.execute-api.ap-southeast-2.amazonaws.com/lead",
+  method: "POST",
+  format: "json",
+  timeoutMs: 15000,
+  campaign: "prestige-goa-landing",
+  fieldMap: {},
+  extraFields: {},
+  fallbackToWhatsApp: true
+},
 
   whatsapp: {
     // VERIFY that this number is active on WhatsApp Business before launch.
