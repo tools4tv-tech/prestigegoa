@@ -16,6 +16,8 @@
   .section-head--split { grid-template-columns: 1fr; gap: var(--s3); }
   .section-head--split .section-intro { border-left: 0; padding-left: 0; }
   .intro-grid, .arch-grid, .galleria-grid, .loc-grid, .resort-grid { grid-template-columns: 1fr; }
+  .intro-media { min-height: 0; aspect-ratio: 7 / 5; }
+  .intro-text .lead { margin-top: 0; }
   .arch-text { max-width: 40rem; }
   .resort-grid { gap: var(--s4); }
   .galleria-media { order: -1; }

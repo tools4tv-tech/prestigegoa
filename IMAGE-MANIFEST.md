@@ -49,11 +49,12 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | `landscape/lavender-olive-garden-path` | 800w, 1024w | Gallery |  |
 | `landscape/olive-tree-garden-steps` | 660w | Gallery |  |
 | `landscape/paved-walkway-olive-trees` | 800w, 1600w | Landscape |  |
-| `landscape/sculpture-garden-cypress-walk` | 800w, 1000w | Landscape |  |
-| `landscape/tropical-water-garden-cascade` | 800w, 1600w | Landscape |  |
+| `landscape/sculpture-garden-cypress-walk` | 800w, 1000w | Landscape card: Two dedicated access points | Client-supplied. |
+| `landscape/pavilion-pool-lily-cascade-sunset-wide` | 1000w, 1672w | Landscape band (desktop and tablet) | Client-supplied. |
+| `landscape/pavilion-pool-lily-cascade-sunset` | 800w, 1212w | Landscape band (phones, up to 768px) | Client-supplied; same scene, square crop. |
 | `landscape/water-channel-garden-palms` | 800w, 1200w | Gallery |  |
 | `resort/banquet-hall-vaulted-ceiling` | 800w, 1290w | Resort |  |
-| `resort/clifftop-resort-terraced-pools` | 800w, 1024w | Integrated development |  |
+| `resort/sunset-infinity-pool-palms-arched-terrace` | 800w, 1024w | Integrated development (Luxury resort card) | Client-supplied. |
 | `resort/grand-ballroom-chandeliers` | 800w, 1600w | Gallery |  |
 | `resort/poolside-cabana-sunset` | 800w, 1200w | Resort |  |
 | `resort/resort-arcade-terrace-lagoon-pool` | 800w, 1600w | Gallery |  |
@@ -62,9 +63,9 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | `resort/spa-treatment-room-plunge-pool` | 800w, 1600w | Resort |  |
 | `resort/stone-spa-treatment-room` | 800w, 1024w | Gallery |  |
 | `resort/sunset-infinity-pool-palms-sea` | 800w, 1600w | Introduction | Supplied by client |
-| `resort/terraced-resort-infinity-pool` | 800w, 1600w | Resort |  |
+| `resort/terraced-resort-infinity-pool` | 800w, 1600w | Resort | Client-supplied. |
 | `villas/aerial-villa-pool-gardens-sea-sunset` | 800w, 1280w | Residential collection | Supplied by client |
-| `villas/villa-terraces-pool-sea-view` | 800w, 1200w | Residential collection |  |
+| `villas/villa-terraces-pool-sea-view` | 800w, 1024w (in the file named 1200w) | Residential collection | Client-supplied, 1024×1536 portrait. |
 | `villas/white-villa-fountain-courtyard-dusk` | 800w, 1600w | Architecture |  |
 | `villas/white-villa-rotunda-entrance` | 800w, 1600w | Integrated development |  |
 

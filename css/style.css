@@ -265,10 +265,14 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
 .hero-location span { margin-inline: .5em; }
 
 /* ---------- Introduction ---------- */
-.intro-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: center; }
-.intro-media { aspect-ratio: 7 / 5; overflow: hidden; }
-.intro-media img { width: 100%; height: 100%; object-fit: cover; }
-.intro-text .lead { margin-bottom: 1.25rem; }
+.intro-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: stretch; }
+/* Image and text share the same top and bottom edge: the text column sets the row height
+   and the image fills it (the img is taken out of flow so it adds no height of its own). */
+.intro-media { position: relative; margin: 0; overflow: hidden; min-height: 22rem; }
+.intro-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-text { display: flex; flex-direction: column; align-items: flex-start; }
+.intro-text .lead { margin-top: -.3em; margin-bottom: 1.25rem; } /* trim the serif's line-height gap so the first line meets the image's top edge */
+.intro-text > :last-child { margin-bottom: 0; }
 .intro-text > p:not(.lead) { color: var(--taupe-ink); }
 .facts { margin: 2rem 0 1.75rem; display: grid; grid-template-columns: 1fr 1fr; border-top: var(--hair); }
 .facts div { padding: 1rem 0; border-bottom: var(--hair); }
@@ -308,10 +312,11 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
 .section--olive h2 { color: var(--on-olive); }
 .section--olive h3 { color: var(--on-olive); }
 .section--olive .note { color: var(--on-olive-muted); }
-.resort-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: end; margin-bottom: clamp(2.5rem, 4.5vw, 4rem); }
+.resort-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: start; margin-bottom: clamp(2.5rem, 4.5vw, 4rem); }
 .resort-lead { aspect-ratio: 16 / 11; overflow: hidden; }
 .resort-lead img { width: 100%; height: 100%; object-fit: cover; }
 .resort-text p { color: var(--on-olive-muted); }
+.resort-text > :first-child { margin-top: 0; } /* text starts level with the image top */
 .resort-text h2 { margin-bottom: 1.8rem; }
 .resort-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); }
 .resort-items figure { aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 1.25rem; }
@@ -508,6 +513,18 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
 .field input:focus { outline: none; border-bottom-color: var(--espresso); box-shadow: 0 1px 0 0 var(--espresso); }
 .field input:focus-visible { outline: none; }
 .field.has-error input { border-bottom-color: var(--error); box-shadow: 0 1px 0 0 var(--error); }
+.field label .optional { letter-spacing: .08em; text-transform: none; color: var(--taupe); font-weight: 400; }
+/* Configuration dropdown, styled like the text fields */
+.select-wrap { position: relative; }
+.select-wrap::after { content: ""; position: absolute; right: .25rem; top: 50%; width: .5rem; height: .5rem; border-right: 1.5px solid var(--taupe); border-bottom: 1.5px solid var(--taupe); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.field select {
+  width: 100%; min-height: 48px; padding: .65rem 1.75rem .65rem 0; border: 0; border-bottom: 1px solid #CFC4B3; border-radius: 0; background: transparent;
+  font-family: var(--sans); font-size: 1rem; color: var(--espresso); cursor: pointer; -webkit-appearance: none; appearance: none; transition: border-color .3s var(--ease);
+}
+.field select:invalid, .field select.is-empty { color: var(--taupe); }
+.field select option { color: var(--espresso); }
+.field select:hover { border-bottom-color: var(--taupe); }
+.field select:focus { outline: none; border-bottom-color: var(--espresso); box-shadow: 0 1px 0 0 var(--espresso); }
 .field-error { margin: .35rem 0 0; font-size: .8rem; color: var(--error); min-height: 0; }
 .field-error:empty { display: none; }
 .form-status { margin: 1rem 0 0; font-size: .88rem; color: var(--error); }

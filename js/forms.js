@@ -48,6 +48,12 @@
     titleEl.textContent = title;
     currentInterest = interest;
     form.elements.cta_source.value = source;
+    // Pre-select the configuration that matches the button the visitor clicked (if any).
+    var cfgSel = form.elements.configuration;
+    if (cfgSel) {
+      cfgSel.value = Array.prototype.some.call(cfgSel.options, function (o) { return o.value === interest; }) ? interest : '';
+      cfgSel.classList.toggle('is-empty', !cfgSel.value);
+    }
     clearErrors();
     showView('form');
 
@@ -131,6 +137,11 @@
   // Minimum 10 digits (optional leading "+"), at most 20.
   function isValidPhone(v) { return /^\+?\d{10,20}$/.test(v.trim()); }
 
+  // Grey placeholder text until a real option is picked
+  if (form.elements.configuration) {
+    form.elements.configuration.addEventListener('change', function () { this.classList.toggle('is-empty', !this.value); });
+  }
+
   function validate() {
     var ok = true;
     var name = form.elements.name.value.trim();
@@ -146,13 +157,19 @@
     return ok;
   }
 
+  function selectedConfiguration() {
+    var s = form.elements.configuration;
+    return s ? s.value : '';
+  }
+
   /* ---------- Payload ---------- */
   function buildPayload() {
     var raw = {
       name: form.elements.name.value.trim(),
       phone: form.elements.phone.value.trim(),
-      email: fieldValue('email'), // field removed from the short form; sent empty so the receiver's schema is unchanged
-      property_category: currentInterest,
+      email: fieldValue('email'), // optional
+      // The visitor's chosen configuration; falls back to the CTA's category when none is picked.
+      property_category: selectedConfiguration() || currentInterest,
       cta_source: form.elements.cta_source.value,
       cta_title: currentTitle,
       campaign: lead.campaign || '',
@@ -174,6 +191,7 @@
     var msg = 'Hello,\n\nI am interested in Prestige Seascapes, Goa by Prestige Group (' + currentTitle + ').\n\n' +
       'My name: ' + raw.name + '\n' +
       'My number: ' + raw.phone +
+      (selectedConfiguration() ? '\nConfiguration: ' + selectedConfiguration() : '') +
       (raw.email ? '\nMy email: ' + raw.email : '');
     return TV.whatsappUrl ? TV.whatsappUrl(msg) : '#';
   }
