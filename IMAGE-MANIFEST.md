@@ -13,6 +13,7 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | Folder | Contents |
 |---|---|
 | `architecture/` | Courtyards, arches and stone villas |
+| `villas/clifftop-villa-pool-sea-sunset-dusk` | 800w, 1600w | Integrated development (Premium apartments card) | Supplied by client |
 | `villas/` | Villa exteriors |
 | `interiors/` | Living, dining, bedroom and bath interiors |
 | `landscape/` | Gardens, walkways and water features |
@@ -32,7 +33,6 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | `architecture/stone-arch-reflecting-pool` | 800w, 1200w | Menu overlay |  |
 | `architecture/stone-manor-pine-courtyard` | 800w, 980w | Gallery |  |
 | `architecture/stone-villa-arched-loggia` | 800w, 896w | Gallery, Enquiry modal |  |
-| `architecture/stone-village-courtyard-pool` | 800w, 1600w | Integrated development |  |
 | `galleria/arcaded-high-street-palms` | 800w, 1024w | Integrated development |  |
 | `galleria/white-arcade-promenade-palms` | 800w, 1080w | Galleria |  |
 | `goa-location/goa-coastline-beach-aerial` | 800w, 1600w | Integrated development |  |
@@ -81,7 +81,7 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | File | Size | Used in | Notes |
 |---|---|---|---|
 | `videos/prestige-goa-hero.mp4` | 702×396, 77 s, H.264, muted, 4.3 MB | Hero (framed; above the text on phones) | Third-party footage, not the Prestige Seascapes development. Trimmed to end before the original's "Nicolas Group" logo; audio removed. Confirm rights; replace with a 1920×1080 film when available. |
-| `videos/prestige-goa-hero-poster.webp` | 702×396 | Hero poster / fallback | Shown before playback, and as the still under reduced motion or Data Saver. |
+| `videos/prestige-goa-hero-poster.webp` | 702×396 | Hero poster / fallback | Shown until the video starts playing. |
 
 ## Not in the repository
 

@@ -22,7 +22,7 @@ Type: **Cormorant Garamond** (light) for headlines, **Manrope** for body text, l
 
 Signature motif: the **arch**. A few portrait images (architecture, residences, menu, enquiry form) are cropped round-topped with `.arch`. Everything else stays rectangular.
 
-Motion (`css/animations.css` + `js/motion.js`, no libraries): the hero shows a muted looping video in an arched frame beside the headline, kept near its native 702×396 size so it stays sharp (`assets/videos/`, with a pause button; it stays on its poster frame under reduced motion or Data Saver and pauses when off screen), settles in on load, section text and images reveal gently on scroll, and three full-bleed images have a slow parallax. All of it is switched off under `prefers-reduced-motion`, and without JavaScript everything is simply visible.
+Motion (`css/animations.css` + `js/motion.js`, no libraries): the hero shows a muted looping video in an arched frame beside the headline, kept near its native 702×396 size so it stays sharp (`assets/videos/`; it always autoplays muted, starts on the first touch or scroll if a browser blocks autoplay, pauses when off screen, and has a pause button), settles in on load, section text and images reveal gently on scroll, and three full-bleed images have a slow parallax. All of it is switched off under `prefers-reduced-motion`, and without JavaScript everything is simply visible.
 
 ## Structure
 
