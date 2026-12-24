@@ -1,6 +1,8 @@
 # Prestige Seascapes (Goa) landing page
 
-A static landing page in HTML, CSS and vanilla JavaScript for Prestige Seascapes, Goa by Prestige Group, marketed by an authorised channel partner (unbranded). It has no build step and no framework.
+A static landing page in HTML, CSS and vanilla JavaScript for Prestige Seascapes, Goa by Prestige Group, marketed by an authorised channel partner (unbranded). It has no framework.
+
+**Before every commit, run `npm run build`.** It stamps each CSS/JS link in `index.html` and `privacy-policy.html` with a content hash (`style.css?v=…`), so visitors never get an old cached stylesheet with new HTML, and it copies the site into `dist/` for AWS Amplify. GitHub Pages serves the repo root, so the stamped HTML has to be committed.
 
 ## Design system
 Quiet-luxury direction: Spanish Mediterranean architecture, tropical Goa and contemporary hospitality. All tokens are at the top of `css/style.css`.

@@ -103,3 +103,14 @@
   .hero-location { margin-bottom: 1.3rem; line-height: 1.75; }
   .hero-content .btn { min-height: 48px; }
 }
+
+/* Short screens (landscape phones, small laptops): tighter pop-up so the button stays in view */
+@media (max-height: 560px) {
+  .modal { padding: .5rem; }
+  .modal-dialog { max-height: calc(100svh - 1rem); }
+  .modal-main { padding: 1.25rem 1.5rem; }
+  .modal-title { font-size: 1.6rem; }
+  .modal-intro { margin: .4rem 0 .9rem; }
+  .modal .field { margin-bottom: .9rem; }
+  .modal .form-legal { margin-top: .6rem; }
+}
