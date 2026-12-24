@@ -114,3 +114,12 @@
   .modal .field { margin-bottom: .9rem; }
   .modal .form-legal { margin-top: .6rem; }
 }
+
+/* About the developer: keep the three figures in one compact row on phones */
+@media (max-width: 768px) {
+  .section--legacy .stats { grid-template-columns: repeat(3, 1fr); }
+  .section--legacy .stats li + li { border-top: 0; border-left: var(--hair); }
+  .section--legacy .stats li { padding: 1rem .35rem; }
+  .section--legacy .stat-num { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .section--legacy .stat-label { font-size: .6rem; letter-spacing: .14em; line-height: 1.4; }
+}

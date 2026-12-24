@@ -410,6 +410,17 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
 .stat-label { margin-top: 1rem; font-size: var(--fs-label); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-label); }
 .legacy-text { max-width: 40rem; margin-inline: auto; text-align: center; color: var(--taupe-ink); }
 .legacy-text .text-link { display: inline-block; margin: .75rem 0 1.75rem; }
+/* Compact "About the developer" block: less padding, smaller heading and figures */
+.section--legacy { padding-block: clamp(3rem, 6vw, 5rem); }
+.section--legacy .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.section--legacy .legacy-logo { width: 32px; margin-bottom: 1rem; }
+.section--legacy h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+.section--legacy .stats { max-width: 52rem; margin-inline: auto; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.section--legacy .stats li { padding: clamp(1.1rem, 2.2vw, 1.75rem) 1rem; }
+.section--legacy .stat-num { font-size: clamp(2.4rem, 4.2vw, 3.6rem); }
+.section--legacy .stat-label { margin-top: .6rem; }
+.section--legacy .legacy-text p { margin: 0; }
+.section--legacy .legacy-text .fine { margin-top: .75rem; }
 
 /* ---------- FAQ ---------- */
 .faq-wrap { max-width: 920px; }

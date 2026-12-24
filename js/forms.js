@@ -118,7 +118,18 @@
   form.elements.phone.addEventListener('input', function () {
     var plus = this.value.trim().charAt(0) === '+' ? '+' : '';
     this.value = plus + this.value.replace(/\D/g, '').slice(0, 20);
+    // Once an error is showing, clear it as soon as the number reaches 10 digits.
+    if (this.getAttribute('aria-invalid') === 'true' && isValidPhone(this.value)) setError('phone', '');
   });
+  // Check the number when the visitor leaves the field, not only on submit.
+  form.elements.phone.addEventListener('blur', function () {
+    var v = this.value.trim();
+    if (v) setError('phone', isValidPhone(v) ? '' : PHONE_ERROR);
+  });
+
+  var PHONE_ERROR = 'Please Enter a valid phone number.';
+  // Minimum 10 digits (optional leading "+"), at most 20.
+  function isValidPhone(v) { return /^\+?\d{10,20}$/.test(v.trim()); }
 
   function validate() {
     var ok = true;
@@ -126,7 +137,7 @@
     var phone = form.elements.phone.value.trim();
     var email = fieldValue('email');
     if (name.length < 2 || !/^[\p{L} .'-]+$/u.test(name)) { setError('name', 'Enter your full name using letters only.'); ok = false; } else setError('name', '');
-    if (!/^\+?\d{10,20}$/.test(phone)) { setError('phone', 'Please enter a valid phone number.'); ok = false; } else setError('phone', '');
+    if (!isValidPhone(phone)) { setError('phone', PHONE_ERROR); ok = false; } else setError('phone', '');
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'Enter an email address like name@example.com.'); ok = false; } else setError('email', '');
     if (!ok) {
       var firstBad = form.querySelector('[aria-invalid="true"]');

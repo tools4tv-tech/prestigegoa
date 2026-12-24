@@ -74,7 +74,7 @@ Every image the page uses, where it lives and where it appears. Generated after 
 |---|---|---|
 | `brand/prestige-group-logo.png` | Header, legacy section, privacy page | Low resolution (48×59). Replace with an official high-resolution or SVG logo if you are authorised to use one. |
 | `brand/og-share.png` | Social share preview (`og:image`) | Shows the older design; regenerate at 1200×630 with the Prestige Seascapes name. |
-| `assets/icons/favicon.svg` | Browser tab icon | |
+| `favicon.ico` (site root), `assets/icons/favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png` | Browser tab, bookmarks, iPhone home screen | Made from `brand/prestige-group-logo.png` (48×59). Low resolution: replace with an official high-resolution logo when available and regenerate. |
 
 ## Videos
 
