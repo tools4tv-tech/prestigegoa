@@ -81,7 +81,7 @@ Every image the page uses, where it lives and where it appears. Generated after 
 | File | Size | Used in | Notes |
 |---|---|---|---|
 | `videos/prestige-goa-hero.mp4` | 702×396, 77 s, H.264, muted, 4.3 MB | Hero (framed; above the text on phones) | Third-party footage, not the Prestige Seascapes development. Trimmed to end before the original's "Nicolas Group" logo; audio removed. Confirm rights; replace with a 1920×1080 film when available. |
-| `videos/prestige-goa-hero-poster.webp` | 702×396 | Hero poster / fallback | Shown before playback, and as the still under reduced motion or Data Saver. |
+| `videos/prestige-goa-hero-poster.webp` | 702×396 | Hero poster / fallback | Shown until the video starts playing. |
 
 ## Not in the repository
 

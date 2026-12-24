@@ -11,17 +11,22 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Hero video ----------
-     Plays muted and inline. Stays on the poster under reduced motion or Data Saver.
-     Pauses when it is off screen or the tab is hidden, and has a pause/play button
-     (WCAG 2.2.2: moving content over 5 s needs a way to stop it). */
+     Always autoplays, muted and inline (no play button needed). If the browser blocks
+     autoplay (e.g. iPhone Low Power Mode), it starts on the visitor's first touch, scroll
+     or key press. Pauses off screen or in a hidden tab, and the pause button lets anyone
+     stop it (WCAG 2.2.2). */
   (function heroVideo() {
     var v = document.getElementById('heroVideo');
     var btn = document.getElementById('heroVideoToggle');
     if (!v) return;
-    v.muted = true; // some browsers ignore the attribute when deciding autoplay
-    var saveData = navigator.connection && navigator.connection.saveData;
-    var userPaused = !!(reduce || saveData);
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; // required for autoplay on every browser
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    var userPaused = false;
     var inView = true;
+    var kickEvents = ['pointerdown', 'touchstart', 'scroll', 'keydown', 'wheel'];
+
+    function kick() { kickEvents.forEach(function (e) { window.removeEventListener(e, kick, true); }); sync(); }
+    function armKick() { kickEvents.forEach(function (e) { window.addEventListener(e, kick, { capture: true, passive: true, once: true }); }); }
 
     function sync() {
       if (btn) {
@@ -29,10 +34,10 @@
         btn.setAttribute('aria-label', userPaused ? 'Play video' : 'Pause video');
       }
       if (userPaused || !inView || document.hidden) { v.pause(); return; }
+      if (!v.paused) return;
       var p = v.play();
-      if (p && p.catch) p.catch(function () { /* blocked (e.g. Low Power Mode): the poster stays */ });
+      if (p && p.catch) p.catch(armKick); // blocked: retry on the first interaction
     }
-    if (userPaused) { v.removeAttribute('autoplay'); v.pause(); }
 
     if (btn) {
       btn.hidden = false;
@@ -42,6 +47,7 @@
       new IntersectionObserver(function (en) { inView = en[0].isIntersecting; sync(); }, { threshold: 0 }).observe(v.closest('.hero') || v);
     }
     document.addEventListener('visibilitychange', sync);
+    v.addEventListener('canplay', sync, { once: true });
     sync();
   })();
 
