@@ -51,12 +51,9 @@
 
   /* ---------- Header state ---------- */
   var header = document.getElementById('siteHeader');
-  var hero = document.querySelector('.hero');
-  var mobileBar = document.getElementById('mobileBar');
   function onScroll() {
     var y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 40);
-    if (mobileBar && hero) mobileBar.classList.toggle('is-visible', y > hero.offsetHeight * 0.6);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -75,7 +72,15 @@
     if (e.target.closest('a, button')) setNav(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); toggle.focus(); }
+    if (!document.body.classList.contains('nav-open')) return;
+    if (e.key === 'Escape') { setNav(false); toggle.focus(); return; }
+    // Keep keyboard focus inside the open menu overlay (toggle button + menu)
+    if (e.key === 'Tab') {
+      var f = [toggle].concat(Array.prototype.filter.call(nav.querySelectorAll('a[href], button'), function (el) { return !el.hidden && el.offsetParent !== null; }));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
   });
   window.TV.closeNav = function () { if (document.body.classList.contains('nav-open')) setNav(false); };
 

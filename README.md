@@ -1,17 +1,28 @@
-# Prestige Goa landing page
+# Prestige Seascapes (Goa) landing page
 
-A static landing page in HTML, CSS and vanilla JavaScript for Prestige Goa by Prestige Group, marketed by an authorised channel partner (unbranded). It has no build step and no framework.
+A static landing page in HTML, CSS and vanilla JavaScript for Prestige Seascapes, Goa by Prestige Group, marketed by an authorised channel partner (unbranded). It has no build step and no framework.
 
 ## Design system
+Quiet-luxury direction: Spanish Mediterranean architecture, tropical Goa and contemporary hospitality. All tokens are at the top of `css/style.css`.
+
 | Token | Value | Use |
 |---|---|---|
-| Ink | `#1d2327` | Headings, footer background |
-| Text / Muted | `#3b4349` / `#646d74` | Body text, notes |
-| Sea blue | `#1f5f8b` | Buttons, prices, links, contact band |
-| WhatsApp green | `#128c7e` | WhatsApp buttons |
-| Grey / Line | `#f3f5f6` / `#dde2e5` | Alternate section background, borders |
+| Warm Ivory | `#F8F5F0` | Primary background, menu, enquiry form |
+| Soft White | `#FFFFFF` | Alternate sections |
+| Champagne Gold | `#A39470` | Rules and display accents |
+| Muted Taupe | `#96866D` | Decorative secondary |
+| Deep Olive | `#465247` | The one dark section (resort), WhatsApp button |
+| Terracotta | `#C96B55` | Small accents: button rules, underlines, markers, focus ring |
+| Espresso | `#302D28` | Body text, primary buttons |
+| Light Sand | `#E9E1D6` | Borders, footer |
 
-Type: Source Sans 3 for everything, in sentence case. All tokens are at the top of `css/style.css`. No scroll animations.
+For text, champagne and taupe are deepened slightly (`--gold-ink #857654`, `--gold-label #7A6C4C`, `--taupe-ink #6F6352`): the original values are too faint to read as text on ivory (WCAG contrast).
+
+Type: **Cormorant Garamond** (light) for headlines, **Manrope** for body text, labels and buttons, with uppercase spaced labels. Prices and figures use lining numerals.
+
+Signature motif: the **arch**. A few portrait images (architecture, residences, menu, enquiry form) are cropped round-topped with `.arch`. Everything else stays rectangular.
+
+Motion (`css/animations.css` + `js/motion.js`, no libraries): the hero shows a muted looping video in an arched frame beside the headline, kept near its native 702×396 size so it stays sharp (`assets/videos/`, with a pause button; it stays on its poster frame under reduced motion or Data Saver and pauses when off screen), settles in on load, section text and images reveal gently on scroll, and three full-bleed images have a slow parallax. All of it is switched off under `prefers-reduced-motion`, and without JavaScript everything is simply visible.
 
 ## Structure
 
@@ -19,18 +30,20 @@ Type: Source Sans 3 for everything, in sentence case. All tokens are at the top 
 index.html              The page (sections + enquiry modal + lightbox)
 privacy-policy.html     Draft privacy notice linked from the form and footer
 css/style.css           Base styles and design tokens
-css/animations.css      Small transitions for the form and image viewer only
-css/responsive.css      Breakpoints (960 / 640 px)
+css/animations.css      Hero entrance, scroll reveals, menu / form / viewer transitions
+css/responsive.css      Breakpoints (1180 / 1024 / 768 / 560 px)
 js/config.js            ALL business data: phone, WhatsApp, lead endpoint, RERA, brochure
 js/main.js              Header, mobile nav, contact links, RERA, FAQ accordion
 js/forms.js             Reusable enquiry modal, validation, UTM capture, lead submission
-js/gallery.js           Gallery filters and lightbox (keyboard + swipe)
-assets/images/          photos/ (used), old .svg drawings (unused), og-share.png
+js/gallery.js           Gallery filters, slider and lightbox (keyboard + swipe)
+js/motion.js            Scroll reveals and parallax (respects reduced motion)
+assets/images/          Organised by subject; see IMAGE-MANIFEST.md
+IMAGE-MANIFEST.md       Every image: folder, size, web versions, where it is used
 assets/icons/           Favicon
 robots.txt, sitemap.xml
 ```
 
-External dependency: Google Fonts (Source Sans 3). If it fails, the page falls back to system fonts.
+External dependency: Google Fonts (Cormorant Garamond, Manrope). If it fails, the page falls back to system fonts.
 
 ## Before going live
 
@@ -56,16 +69,16 @@ What the browser already does:
 **Server side (please confirm the existing backend does this):** re-validate every field, rate-limit by IP and phone, and optionally add reCAPTCHA or Turnstile.
 
 ### 2. Replace placeholder imagery
-Images carry no on-image labels; one note above the gallery and the footer disclaimer say they are illustrative. The old drawings in assets/images/*.svg are no longer used. Swap in developer-approved photography, keep the same filenames (or update `src` in index.html), export as WebP or AVIF, and keep the `width`/`height` attributes so the layout doesn't shift. Remove a label only when the image is replaced by a real project photograph. Keep the label on renders and call them "Artist's impression".
+Images are representative, not photographs of the project. The gallery note and the footer disclaimer say so. When developer-approved renders arrive, export WebP versions at 800 and 1600 px wide and update `index.html`, keeping the `width`/`height` attributes so the layout doesn't shift. `IMAGE-MANIFEST.md` lists which image sits in which section. Label renders as "Artist's impression".
 
-The header shows "Prestige Goa" as plain text; add your own logo there if you want one. Regenerate `og-share.png` (1200×630).
+Regenerate `assets/images/brand/og-share.png` (1200×630) from the new hero; the current one shows the older illustrated design.
 
-**Prestige Group logo:** a commented slot sits next to the site name in the header of `index.html`. Add the official file there only with Prestige's written approval. Never redraw it.
+**Prestige Group logo:** `assets/images/brand/prestige-group-logo.png` is shown in the header and the legacy section. It is low resolution: replace it with an official SVG or high-resolution file if you have Prestige's approval to use it.
 
 ### 3. Verify content (do not publish unverified)
 | Item | Where | Status |
 |---|---|---|
-| Exact project / phase name | config.js, title, copy | Using "Prestige Goa"; confirm against the brochure |
+| Exact project / phase name | config.js, title, copy | Using "Prestige Seascapes" (header shows "Seascapes" + "by Prestige Group"); "Prestige Goa" kept as alternateName in JSON-LD. Confirm against the brochure |
 | Prices, sizes, configurations | Residences, FAQ | Campaign figures as supplied; confirm against the current price sheet |
 | Which categories are available now vs. upcoming | Prices section | Add a note per card once confirmed |
 | RERA number | `project.rera` in config.js | Empty. The footer and FAQ fill in automatically once set |
@@ -75,7 +88,9 @@ The header shows "Prestige Goa" as plain text; add your own logo there if you wa
 | Exact project map pin and distances | Location | Map shows the Sancoale locality; no distances listed |
 | WhatsApp on +91 8010 100 200 | `whatsapp.enabled` | Confirm the number is on WhatsApp Business |
 | Privacy policy | privacy-policy.html | Draft; legal review needed, or link to the existing policy |
-| Prestige logo | — | Not used. Add only official, approved Prestige assets if permitted |
+| Prestige logo | Header, legacy section | In use (restored from the last commit); confirm approval and swap in a high-resolution official file |
+| Hero video | Hero | `assets/videos/prestige-goa-hero.mp4` is third-party footage (modern coastal homes, not Prestige Seascapes), only 702×396, trimmed before the original's "Nicolas Group" end logo. Confirm usage rights and replace with a 1920×1080 developer film when available |
+| Hero location line | Hero | Reads "Central Goa" as briefed, while the rest of the page says Sancoale, South Goa (Mormugao taluka); confirm the wording |
 
 ### 4. Domain
 The canonical URL, OG URLs, robots.txt and sitemap.xml point to the GitHub Pages address `https://tools4tv-tech.github.io/prestigegoa/`. If you move the site to your own domain, search for that string and replace it.
@@ -95,19 +110,5 @@ Add `data-enquire data-title="…" data-interest="Villa Plots|Luxury Villas|Prem
 ## Branding
 The page carries no channel-partner identity: no business name, logo, email, website or address. `brand.name`, `brand.website`, `brand.email` and `brand.address` in `js/config.js` are empty. The phone and WhatsApp number (+91 8010 100 200) are still set in `js/config.js` and hard-coded in `index.html` and `privacy-policy.html`; change all three if the number should change too.
 
-## Photos (assets/images/photos/)
-Each photo has a WebP version with a JPG fallback, served through `<picture>`.
-
-| File | Used in | Label on page |
-|---|---|---|
-| aerial-coast-1400w / -768w | Hero, gallery | None |
-| resort-aerial (JPG only) | Highlights | None |
-| aerial-coast-wide-768w | Gallery | None |
-| paved-walkways | Amenities: Walkways, gallery | None |
-| swimming-pool | Amenities: Resort and pool, gallery | None |
-| high-street-shopping | Amenities: Galleria, gallery | None |
-| pocket-gardens | Amenities: Themed gardens, gallery | None |
-| spa, party-hall | Amenities, gallery | None |
-| family-site-visit | Enquiry pop-up side panel (desktop) | Decorative |
-
-Not used, left in `images/`: `slp` (a generic city map, not the project's location), `smp` (a site layout of a different tower project), `sup` (generic floor plans), `flags.webp` (a country-flag sprite). The price cards have no images until real photos of the plots, villas and apartments are supplied.
+## Images
+See `IMAGE-MANIFEST.md`. Only images the page uses are kept, as responsive WebP files. Galleria photos showing real third-party shop brands were removed so the page never implies those brands are tenants.

@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
 
   project: {
     // VERIFY: use the exact developer-approved project / phase name from the latest brochure.
-    name: "Prestige Goa",
+    name: "Prestige Seascapes",
     developer: "Prestige Group",
     location: "Sancoale, South Goa",
     // VERIFY: leave empty until the RERA number is confirmed. The page shows a
@@ -54,7 +54,7 @@ window.SITE_CONFIG = {
     enabled: true,
     numberE164: "918010100200",
     message:
-      "Hello,\n\nI am interested in Prestige Goa by Prestige Group.\n\nPlease share the latest project details, brochure, configurations and pricing.\n\nMy preferred property:\nMy budget:\nMy name:"
+      "Hello,\n\nI am interested in Prestige Seascapes, Goa by Prestige Group.\n\nPlease share the latest project details, brochure, configurations and pricing.\n\nMy preferred property:\nMy budget:\nMy name:"
   },
 
   analytics: {
