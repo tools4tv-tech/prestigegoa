@@ -7,7 +7,7 @@ import { cpSync, rmSync, mkdirSync, existsSync, readFileSync, writeFileSync } fr
 import { createHash } from 'node:crypto';
 
 const out = 'dist';
-const pages = ['index.html', 'privacy-policy.html'];
+const pages = ['index.html', 'privacy-policy.html', 'thank-you.html'];
 const entries = [...pages, 'favicon.ico', 'robots.txt', 'sitemap.xml', 'css', 'js', 'assets'];
 
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);

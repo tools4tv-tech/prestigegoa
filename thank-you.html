@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you | Prestige Seascapes, Goa</title>
+  <meta name="description" content="Thank you for your enquiry about Prestige Seascapes, Goa.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1d7010eeb5">
+  <link rel="preload" as="image" href="assets/images/resort/terraced-resort-infinity-pool-1600w.webp" media="(min-width: 769px)">
+</head>
+<body class="thanks-body">
+  <main class="thanks">
+    <picture class="thanks-bg" aria-hidden="true">
+      <source media="(max-width: 768px)" srcset="assets/images/villas/villa-terraces-pool-sea-view-800w.webp">
+      <img src="assets/images/resort/terraced-resort-infinity-pool-1600w.webp" alt="" width="1600" height="900" decoding="async" fetchpriority="high">
+    </picture>
+
+    <div class="thanks-card">
+      <img class="thanks-logo" src="assets/images/brand/prestige-group-logo.png" alt="Prestige Group" width="48" height="59">
+      <p class="thanks-eyebrow">Enquiry received</p>
+      <h1 class="thanks-title">Thank you<span id="thanksName"></span>.</h1>
+      <span class="thanks-rule" aria-hidden="true"></span>
+      <p class="thanks-text">Your Goa story begins here. Our advisor will call you shortly to share prices, availability and a private site visit.</p>
+      <a class="btn btn--solid thanks-brochure" id="thanksBrochure" href="#" download hidden>Download the brochure</a>
+      <div class="thanks-actions">
+        <a class="btn btn--solid" href="index.html">Back to Prestige Seascapes</a>
+        <a class="btn btn--outline" id="thanksWhatsapp" href="#" target="_blank" rel="noopener" hidden>Chat on WhatsApp</a>
+      </div>
+      <p class="thanks-call">Prefer to talk now? Call <a id="thanksPhone" href="tel:+918010100200">+91 8010 100 200</a></p>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=63be63380a"></script>
+  <script>
+  (function () {
+    'use strict';
+    var cfg = window.SITE_CONFIG || {};
+    var brand = cfg.brand || {};
+    var wa = cfg.whatsapp || {};
+    var info = {};
+    // Set by the enquiry form just before it sends the visitor here (never in the URL).
+    try { info = JSON.parse(sessionStorage.getItem('tv_thanks') || '{}'); } catch (e) { info = {}; }
+
+    if (info.firstName) document.getElementById('thanksName').textContent = ', ' + info.firstName;
+
+    var bl = document.getElementById('thanksBrochure');
+    if (info.brochure && cfg.project && cfg.project.brochureUrl) { bl.href = cfg.project.brochureUrl; bl.hidden = false; }
+
+    if (wa.enabled && wa.numberE164) {
+      var w = document.getElementById('thanksWhatsapp');
+      w.href = 'https://wa.me/' + String(wa.numberE164).replace(/\D/g, '') + '?text=' +
+        encodeURIComponent('Hello, I have just sent an enquiry about Prestige Seascapes, Goa. Please share the details.');
+      w.hidden = false;
+    }
+    if (brand.phoneE164) {
+      var p = document.getElementById('thanksPhone');
+      p.href = 'tel:' + brand.phoneE164;
+      if (brand.phoneDisplay) p.textContent = brand.phoneDisplay;
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -215,6 +215,21 @@
     submitBtn.querySelector('.btn-label').textContent = on ? 'Sending…' : 'Send enquiry';
   }
 
+  /* ---------- Thank-you page ---------- */
+  // Hands the first name to thank-you.html through sessionStorage (kept out of the URL so
+  // personal details never reach analytics or server logs), then opens that page.
+  function goToThankYou(raw, wantsBrochure, waitForAnalytics) {
+    try {
+      sessionStorage.setItem('tv_thanks', JSON.stringify({
+        firstName: String(raw.name || '').split(/\s+/)[0].slice(0, 40),
+        brochure: !!wantsBrochure
+      }));
+    } catch (e) { /* ignore */ }
+    var url = (lead.thankYouUrl || 'thank-you.html');
+    // Give tag managers a moment to send the lead_submit event before the page changes.
+    setTimeout(function () { window.location.assign(url); }, waitForAnalytics ? 400 : 0);
+  }
+
   /* ---------- Submit ---------- */
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -236,7 +251,7 @@
     try {
       var last = JSON.parse(sessionStorage.getItem('tv_last_lead') || '{}');
       if (last.key === dupKey && Date.now() - last.t < 120000) {
-        showView('success');
+        goToThankYou(payload.raw, false);
         return;
       }
     } catch (err) { /* ignore */ }
@@ -274,14 +289,17 @@
       try { sessionStorage.setItem('tv_last_lead', JSON.stringify({ key: dupKey, t: Date.now() })); } catch (e) { /* ignore */ }
       var bl = document.getElementById('brochureLink');
       var brochure = cfg.project && cfg.project.brochureUrl;
-      bl.hidden = !(brochure && /brochure/i.test(payload.raw.cta_source + currentTitle));
+      var wantsBrochure = !!(brochure && /brochure/i.test(payload.raw.cta_source + currentTitle));
+      bl.hidden = !wantsBrochure;
       if (brochure) bl.href = brochure;
-      form.reset();
-      showView('success');
+      var pushed = false;
       if (cfg.analytics && cfg.analytics.pushDataLayer) {
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'lead_submit', cta_source: payload.raw.cta_source, property_category: payload.raw.property_category });
+        pushed = true;
       }
+      form.reset();
+      goToThankYou(payload.raw, wantsBrochure, pushed);
     }).catch(function (err) {
       clearTimeout(timer);
       if (window.console) console.error('[Prestige Seascapes] Lead submission failed:', err);

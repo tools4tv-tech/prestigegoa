@@ -555,3 +555,33 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
 .legal-page ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1.1em; }
 .legal-page li { margin-bottom: .4rem; }
 .site-header--solid { background: var(--ivory); color: var(--espresso); border-bottom-color: var(--sand); }
+
+/* ---------- Thank-you page ---------- */
+.thanks-body { margin: 0; background: var(--espresso); }
+.thanks { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: clamp(1.25rem, 5vw, 4rem); overflow: hidden; isolation: isolate; }
+.thanks-bg { position: absolute; inset: 0; z-index: -2; }
+.thanks-bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); animation: thanks-zoom 14s var(--ease-out) forwards; }
+.thanks::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(48, 45, 40, .35) 0%, rgba(48, 45, 40, .7) 100%); }
+.thanks-card {
+  width: min(100%, 36rem); padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.5rem, 5vw, 3.5rem);
+  background: rgba(248, 245, 240, .96); text-align: center; box-shadow: 0 30px 80px rgba(0, 0, 0, .28);
+  opacity: 0; transform: translateY(18px); animation: thanks-in 1.1s var(--ease-out) .15s forwards;
+}
+.thanks-logo { width: 34px; height: auto; margin: 0 auto 1.25rem; }
+.thanks-eyebrow { margin: 0 0 1rem; font-size: var(--fs-label); font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-label); }
+.thanks-title { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(2.6rem, 6.5vw, 4.25rem); line-height: 1.05; color: var(--gold-ink); }
+.thanks-rule { display: block; width: 48px; height: 1px; margin: 1.6rem auto; background: var(--terracotta); }
+.thanks-text { max-width: 26rem; margin: 0 auto 2rem; font-size: 1.02rem; line-height: 1.7; color: var(--taupe-ink); }
+.thanks-brochure { margin-bottom: .75rem; }
+.thanks-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.thanks-call { margin: 1.75rem 0 0; font-size: .88rem; color: var(--taupe-ink); }
+.thanks-call a { color: var(--espresso); text-underline-offset: 3px; }
+@keyframes thanks-in { to { opacity: 1; transform: none; } }
+@keyframes thanks-zoom { to { transform: scale(1); } }
+@media (max-width: 560px) {
+  .thanks-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thanks-card, .thanks-bg img { animation: none; opacity: 1; transform: none; }
+}
+.thanks-card [hidden] { display: none; }
