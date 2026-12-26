@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=1d7010eeb5">
+  <link rel="stylesheet" href="css/style.css?v=b9f6777655">
   <link rel="preload" as="image" href="assets/images/resort/terraced-resort-infinity-pool-1600w.webp" media="(min-width: 769px)">
 </head>
 <body class="thanks-body">
@@ -38,7 +38,18 @@
     </div>
   </main>
 
-  <script src="js/config.js?v=63be63380a"></script>
+  <footer class="disclaimer-bar">
+    <div class="disclaimer-inner">
+      <div class="disclaimer-pills">
+        <span class="disclaimer-pill">Authorised Channel Partner of Prestige Group</span>
+        <span class="disclaimer-pill" id="agentReraPill" hidden>Agent RERA No.: <strong data-agent-rera></strong></span>
+      </div>
+      <p class="disclaimer-text is-clamped" id="thanksDisclaimer"><strong>Disclaimer:</strong> This website is owned and operated by an authorised channel partner of Prestige Group<span id="agentReraInline" hidden> (Agent RERA No.: <span data-agent-rera></span>)</span> and is not the official website of Prestige Group or Prestige Estates Projects Limited. It is meant for information purposes only and does not constitute an offer, an invitation to offer or a contract of any kind. All images, renderings, layouts, specifications, prices and amenities shown are indicative and may be changed by the developer without notice. Prices shown are exclusive of stamp duty, registration, GST and other applicable charges. Buyers are advised to verify all project details, including the project RERA registration on <a href="https://rera.goa.gov.in/" target="_blank" rel="noopener">rera.goa.gov.in</a>, and the developer's official documents before making any purchase decision. The final terms will be governed by the agreement for sale executed with the developer. By submitting your details on this website, you authorise us to contact you by call, SMS, WhatsApp or email, even if your number is registered under DND/NDNC.</p>
+      <button type="button" class="disclaimer-toggle" data-disclaimer-toggle aria-controls="thanksDisclaimer" aria-expanded="false">Read more</button>
+    </div>
+  </footer>
+
+  <script src="js/config.js?v=6f4fbd626f"></script>
   <script>
   (function () {
     'use strict';
@@ -60,6 +71,23 @@
         encodeURIComponent('Hello, I have just sent an enquiry about Prestige Seascapes, Goa. Please share the details.');
       w.hidden = false;
     }
+    // Agent RERA number: shown only once it is set in js/config.js (brand.agentRera).
+    if (brand.agentRera) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-agent-rera]'), function (el) { el.textContent = brand.agentRera; });
+      document.getElementById('agentReraPill').hidden = false;
+      document.getElementById('agentReraInline').hidden = false;
+    }
+    /* ---------- Disclaimer: Read more / Read less ---------- */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-disclaimer-toggle]'), function (b) {
+      var text = document.getElementById(b.getAttribute('aria-controls'));
+      if (!text) return;
+      b.addEventListener('click', function () {
+        var open = text.classList.toggle('is-clamped') === false;
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.textContent = open ? 'Read less' : 'Read more';
+      });
+    });
+
     if (brand.phoneE164) {
       var p = document.getElementById('thanksPhone');
       p.href = 'tel:' + brand.phoneE164;

@@ -34,17 +34,25 @@
   if (project.rera) {
     var line = document.querySelector('[data-rera-line]');
     if (line) {
-      line.textContent = 'RERA registration no. ' + project.rera + '. Available at ';
-      var link = document.createElement('a');
-      link.href = project.reraWebsite || 'https://rera.goa.gov.in/';
-      link.target = '_blank'; link.rel = 'noopener';
-      link.textContent = link.href.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      line.appendChild(link);
-      line.appendChild(document.createTextNode('.'));
+      line.textContent = 'Project RERA: ';
+      var num = document.createElement('strong');
+      num.textContent = project.rera;
+      line.appendChild(num);
     }
     var ans = document.querySelector('[data-rera-answer]');
     if (ans) ans.textContent = 'Yes. RERA registration no. ' + project.rera + '. You can verify it on the Goa RERA portal.';
   }
+
+  /* ---------- Disclaimer: Read more / Read less ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-disclaimer-toggle]'), function (b) {
+    var text = document.getElementById(b.getAttribute('aria-controls'));
+    if (!text) return;
+    b.addEventListener('click', function () {
+      var open = text.classList.toggle('is-clamped') === false;
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Read less' : 'Read more';
+    });
+  });
 
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

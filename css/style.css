@@ -457,17 +457,27 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
 .final-call a { text-decoration-color: var(--terracotta); }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--sand); color: var(--espresso); padding: clamp(3rem, 5vw, 4.5rem) 0 2rem; }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); padding-bottom: var(--s4); border-bottom: 1px solid rgba(48, 45, 40, .14); }
-.footer-name { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; letter-spacing: .1em; text-transform: uppercase; line-height: 1; margin-bottom: 1rem; color: var(--gold-ink); }
-.footer-brand p:not(.footer-name) { color: var(--taupe-ink); max-width: 24rem; font-size: .92rem; }
-.footer-h { font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-label); margin-bottom: 1.1rem; }
-.footer-list li { margin-bottom: .55rem; }
-.footer-list a, .footer-list .link-btn { font-size: .92rem; text-decoration: none; }
-.footer-list .link-btn { letter-spacing: 0; text-transform: none; font-weight: 400; border: 0; padding: 0; }
-.footer-list a:hover, .footer-list .link-btn:hover { color: var(--terracotta); }
-.footer-legal { padding-top: 2rem; font-size: .75rem; line-height: 1.7; color: var(--taupe-ink); }
-.footer-legal p { max-width: 62rem; }
+.site-footer { background: var(--olive); color: var(--on-olive); padding: clamp(3.5rem, 6vw, 5.5rem) 0 0; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); padding-bottom: clamp(2.5rem, 4vw, 3.5rem); border-bottom: 1px solid rgba(239, 233, 223, .16); }
+.footer-logo { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--on-olive); margin-bottom: 1.4rem; }
+.footer-logo img { width: 40px; height: auto; background: var(--ivory); padding: 4px; }
+.footer-logo > span { display: flex; flex-direction: column; }
+.footer-name { font-family: var(--serif); font-size: clamp(1.7rem, 2.4vw, 2.2rem); font-weight: 400; letter-spacing: .22em; text-transform: uppercase; line-height: 1; color: var(--on-olive); }
+.footer-sub { margin-top: .45rem; font-size: .62rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--on-olive-muted); }
+.footer-tagline { max-width: 24rem; margin: 0 0 1.75rem; font-size: .92rem; line-height: 1.7; color: var(--on-olive-muted); }
+.footer-h { font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: #E9C27A; margin-bottom: 1.25rem; }
+.footer-list { margin: 0; padding: 0; list-style: none; }
+.footer-list li { margin-bottom: .7rem; font-size: .92rem; }
+.footer-list a, .footer-list .link-btn { font-size: .92rem; color: var(--on-olive); text-decoration: none; transition: color .3s var(--ease); }
+.footer-list .link-btn { background: none; letter-spacing: 0; text-transform: none; font-weight: 400; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+.footer-list a:hover, .footer-list .link-btn:hover { color: #E9C27A; }
+.footer-muted { color: var(--on-olive-muted); }
+.footer-legal { padding-block: clamp(2rem, 3.5vw, 2.75rem); color: var(--on-olive-muted); border-bottom: 1px solid rgba(239, 233, 223, .16); }
+.footer-legal .disclaimer-text { max-width: none; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .75rem 2rem; padding-block: 1.4rem 1.6rem; padding-inline-end: calc(var(--gutter) + 4rem); font-size: .78rem; color: var(--on-olive-muted); }
+.footer-bottom p { margin: 0; }
+.footer-bottom a { color: var(--on-olive); text-underline-offset: 3px; }
+.footer-bottom a:hover { color: #E9C27A; }
 
 /* ---------- Floating WhatsApp ---------- */
 .float-wa {
@@ -585,3 +595,20 @@ body.nav-open .menu { visibility: visible; opacity: 1; transition: opacity .6s v
   .thanks-card, .thanks-bg img { animation: none; opacity: 1; transform: none; }
 }
 .thanks-card [hidden] { display: none; }
+
+/* ---------- Disclaimer badges + text (footer and thank-you page) ---------- */
+.disclaimer-bar { background: var(--olive); color: var(--on-olive-muted); padding: clamp(1.75rem, 3.5vw, 2.5rem) 0; }
+.disclaimer-inner { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.disclaimer-pills { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+.disclaimer-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .7rem 1.4rem; border: 1px solid rgba(239, 233, 223, .35); border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--on-olive); }
+.disclaimer-pill strong { color: #E9C27A; font-weight: 700; letter-spacing: .02em; }
+.disclaimer-pill[hidden], .disclaimer-text [hidden] { display: none; }
+.disclaimer-text { margin: 0; font-size: .85rem; line-height: 1.75; }
+.disclaimer-text > strong:first-child { color: #E9C27A; font-weight: 700; }
+.disclaimer-text a { color: var(--on-olive); text-underline-offset: 3px; }
+
+/* Disclaimer shortened to three lines, with a Read more / Read less toggle */
+.disclaimer-text.is-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.disclaimer-toggle { margin-top: .6rem; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #E9C27A; text-decoration: underline; text-underline-offset: 4px; }
+.disclaimer-toggle:hover { color: var(--on-olive); }
+.disclaimer-toggle:focus-visible { outline: 2px solid #E9C27A; outline-offset: 3px; }

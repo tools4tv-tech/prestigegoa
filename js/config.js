@@ -9,6 +9,9 @@ window.SITE_CONFIG = {
     website: "",
     phoneDisplay: "+91 8010 100 200",
     phoneE164: "+918010100200",
+    // VERIFY: your Goa RERA agent registration number, exactly as on rera.goa.gov.in.
+    // Leave empty until confirmed: the "Agent RERA No." badge stays hidden while empty.
+    agentRera: "UPRERAAGT24612",
     email: "",
     address: ""
   },
@@ -19,7 +22,7 @@ window.SITE_CONFIG = {
     developer: "Prestige Group",
     location: "Sancoale, South Goa",
     // VERIFY: leave empty until the RERA number is confirmed. The page shows a
-    // "pending verification" note while this is empty. Never invent a number.
+    // "Project RERA: coming soon" note while this is empty. Never invent a number.
     rera: "",
     reraWebsite: "https://rera.goa.gov.in/",
     // Optional: path to the approved brochure PDF (e.g. "assets/documents/prestige-goa-brochure.pdf").

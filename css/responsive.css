@@ -125,3 +125,10 @@
   .section--legacy .stat-num { font-size: clamp(1.9rem, 8vw, 2.4rem); }
   .section--legacy .stat-label { font-size: .6rem; letter-spacing: .14em; line-height: 1.4; }
 }
+
+/* Footer on phones */
+@media (max-width: 560px) {
+  .footer-cta { width: 100%; }
+  .disclaimer-pill { font-size: .8rem; padding: .55rem 1.1rem; }
+  .footer-bottom { padding-inline-end: calc(var(--gutter) + 3.5rem); }
+}
