@@ -21,8 +21,7 @@
   .arch-text { max-width: 40rem; }
   .resort-grid { gap: var(--s4); }
   .galleria-media { order: -1; }
-  .menu-inner { grid-template-columns: 1fr; align-items: start; gap: var(--s5); }
-  .menu-media { display: none; }
+  .menu-ctas .btn { flex: 1 1 100%; }
   .gallery-grid li { flex-basis: calc((100% - clamp(.75rem, 1.5vw, 1.25rem)) / 2.2); }
   .slide-prev { left: .5rem; }
   .slide-next { right: .5rem; }
@@ -64,12 +63,16 @@
   .stats li { padding-block: 2rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
-  .menu-links { columns: 1; }
+  /* Links only on phones: the bottom bar already has Call, Enquire and WhatsApp */
+  .menu-inner { display: block; min-height: 0; padding: calc(var(--header-h) + 1.25rem) var(--gutter) calc(45px + 1.5rem + env(safe-area-inset-bottom)); }
+  .menu-links li:first-child { border-top: 0; }
+  .menu-aside { display: none; }
   .header-enquire { display: none; }
-  .arch-collage { grid-template-columns: repeat(12, 1fr); }
-  .arch-tall { grid-column: 1 / 7; }
-  .arch-wide { grid-column: 7 / 13; aspect-ratio: 3 / 4; }
-  .arch-small { grid-column: 7 / 13; }
+  /* Architecture collage: one image per row on phones */
+  .arch-collage { grid-template-columns: 1fr; grid-template-rows: none; gap: 1rem; }
+  .arch-tall, .arch-wide, .arch-small { grid-column: 1 / -1; grid-row: auto; }
+  /* All three get the arched top on phones, in the same portrait shape */
+  .arch-tall, .arch-wide, .arch-small { aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; isolation: isolate; }
   .landscape-band { height: 62vh; min-height: 360px; }
 }
 
@@ -93,7 +96,6 @@
   .lightbox { padding: 3.5rem 1rem; }
   .lb-nav { top: auto; bottom: .75rem; transform: none; }
   .final { padding-inline: 1rem; }
-  .menu-ctas .btn { flex: 1 1 auto; }
 }
 
 /* Short phones (iPhone SE class): tighter hero rhythm so it still fits one screen */
@@ -130,5 +132,5 @@
 @media (max-width: 560px) {
   .footer-cta { width: 100%; }
   .disclaimer-pill { font-size: .8rem; padding: .55rem 1.1rem; }
-  .footer-bottom { padding-inline-end: calc(var(--gutter) + 3.5rem); }
+  .footer-bottom { padding-inline-end: var(--gutter); }
 }

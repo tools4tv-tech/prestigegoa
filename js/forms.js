@@ -54,6 +54,8 @@
       cfgSel.value = Array.prototype.some.call(cfgSel.options, function (o) { return o.value === interest; }) ? interest : '';
       cfgSel.classList.toggle('is-empty', !cfgSel.value);
     }
+    var dateEl = form.elements.preferred_date;
+    if (dateEl) { dateEl.min = todayISO(); dateEl.classList.toggle('is-empty', !dateEl.value); }
     clearErrors();
     showView('form');
 
@@ -116,7 +118,7 @@
     if (input && el && input.setAttribute) { msg ? input.setAttribute('aria-describedby', el.id) : input.removeAttribute('aria-describedby'); }
   }
   function clearErrors() {
-    ['name', 'phone', 'email'].forEach(function (n) { setError(n, ''); });
+    ['name', 'phone', 'email', 'preferred_date', 'preferred_time'].forEach(function (n) { setError(n, ''); });
     statusEl.textContent = '';
   }
 
@@ -142,6 +144,33 @@
     form.elements.configuration.addEventListener('change', function () { this.classList.toggle('is-empty', !this.value); });
   }
 
+  // Today's date as YYYY-MM-DD in the visitor's own time zone (for the date picker's minimum).
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  if (form.elements.preferred_date) {
+    form.elements.preferred_date.addEventListener('change', function () {
+      this.classList.toggle('is-empty', !this.value);
+      if (this.getAttribute('aria-invalid') === 'true' && (!this.value || this.value >= todayISO())) setError('preferred_date', '');
+    });
+  }
+
+  if (form.elements.preferred_time) {
+    form.elements.preferred_time.addEventListener('change', function () {
+      this.classList.toggle('is-empty', !this.value);
+      if (this.getAttribute('aria-invalid') === 'true') setError('preferred_time', '');
+    });
+  }
+  // "16:30" -> "4:30 pm" for the lead and the WhatsApp message.
+  function formatTime(v) {
+    var m = /^(\d{2}):(\d{2})/.exec(v || '');
+    if (!m) return '';
+    var h = +m[1], ap = h >= 12 ? 'pm' : 'am';
+    h = h % 12 || 12;
+    return h + ':' + m[2] + ' ' + ap;
+  }
+
   function validate() {
     var ok = true;
     var name = form.elements.name.value.trim();
@@ -150,6 +179,13 @@
     if (name.length < 2 || !/^[\p{L} .'-]+$/u.test(name)) { setError('name', 'Enter your full name using letters only.'); ok = false; } else setError('name', '');
     if (!isValidPhone(phone)) { setError('phone', PHONE_ERROR); ok = false; } else setError('phone', '');
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setError('email', 'Enter an email address like name@example.com.'); ok = false; } else setError('email', '');
+    var pDate = fieldValue('preferred_date');
+    if (pDate && pDate < todayISO()) { setError('preferred_date', 'Choose today or a later date.'); ok = false; } else setError('preferred_date', '');
+    var pTime = fieldValue('preferred_time');
+    var now = new Date(), nowHM = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+    if (pTime && (pTime < '09:00' || pTime > '20:00')) { setError('preferred_time', 'Choose a time between 9 am and 8 pm.'); ok = false; }
+    else if (pTime && pDate === todayISO() && pTime < nowHM) { setError('preferred_time', 'That time has passed today. Choose a later time.'); ok = false; }
+    else setError('preferred_time', '');
     if (!ok) {
       var firstBad = form.querySelector('[aria-invalid="true"]');
       if (firstBad) firstBad.focus();
@@ -170,6 +206,8 @@
       email: fieldValue('email'), // optional
       // The visitor's chosen configuration; falls back to the CTA's category when none is picked.
       property_category: selectedConfiguration() || currentInterest,
+      preferred_date: fieldValue('preferred_date'),   // YYYY-MM-DD, empty if not chosen
+      preferred_time: formatTime(fieldValue('preferred_time')),   // e.g. "4:30 pm", empty = any time
       cta_source: form.elements.cta_source.value,
       cta_title: currentTitle,
       campaign: lead.campaign || '',
@@ -192,7 +230,8 @@
       'My name: ' + raw.name + '\n' +
       'My number: ' + raw.phone +
       (selectedConfiguration() ? '\nConfiguration: ' + selectedConfiguration() : '') +
-      (raw.email ? '\nMy email: ' + raw.email : '');
+      (raw.email ? '\nMy email: ' + raw.email : '') +
+      (raw.preferred_date || raw.preferred_time ? '\nBest time to call: ' + [raw.preferred_date, raw.preferred_time].filter(Boolean).join(', ') : '');
     return TV.whatsappUrl ? TV.whatsappUrl(msg) : '#';
   }
 
